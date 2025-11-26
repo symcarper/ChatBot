@@ -1,0 +1,2546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0f172a">
+    <title>Panel de Rendimiento y Estrés - ST Assistant</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --secondary: #3b82f6;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --success: #10b981;
+            --info: #3b82f6;
+
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #e2e8f0;
+            --bg-card: #ffffff;
+
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Estilos específicos para dispositivos táctiles */
+        .touch-enabled * {
+            -webkit-tap-highlight-color: rgba(16, 185, 129, 0.1);
+        }
+
+        /* Estilos específicos cuando se detecta móvil via JavaScript */
+        .is-mobile .metric-card,
+        .is-mobile .conversation-card,
+        .is-mobile .control-card {
+            transition: none !important;
+        }
+
+        .is-mobile .metric-card:active,
+        .is-mobile .conversation-card:active {
+            transform: scale(0.98);
+        }
+
+        /* Mejorar contraste en móviles bajo luz solar */
+        .is-mobile {
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+        }
+
+        /* Optimización de batería en móviles */
+        .is-mobile * {
+            will-change: auto !important;
+        }
+
+        .is-mobile .metric-card:active,
+        .is-mobile .btn:active {
+            will-change: transform;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--primary);
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .metric-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+
+        .metric-card.warning::before {
+            background: linear-gradient(90deg, var(--warning) 0%, #d97706 100%);
+        }
+
+        .metric-card.danger::before {
+            background: linear-gradient(90deg, var(--danger) 0%, #dc2626 100%);
+        }
+
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .metric-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+
+        .metric-value {
+            font-size: 36px;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .metric-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .metric-trend {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 8px;
+        }
+
+        .metric-trend.up {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .metric-trend.down {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        .section {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 350px;
+            margin-top: 16px;
+        }
+
+        .control-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .control-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .control-label {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+
+        .control-input {
+            width: 100%;
+            padding: 10px 12px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .control-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger) 0%, #dc2626 100%);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning) 0%, #d97706 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            transition: width 0.3s ease;
+        }
+
+        .log-container {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            max-height: 400px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+
+        .log-entry {
+            padding: 8px;
+            border-left: 3px solid var(--border);
+            margin-bottom: 8px;
+            word-wrap: break-word;
+        }
+
+        .log-entry.info {
+            border-color: var(--info);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .log-entry.success {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .log-entry.warning {
+            border-color: var(--warning);
+            background: rgba(245, 158, 11, 0.05);
+        }
+
+        .log-entry.error {
+            border-color: var(--danger);
+            background: rgba(239, 68, 68, 0.05);
+        }
+
+        .timestamp {
+            color: var(--text-muted);
+            font-size: 11px;
+        }
+
+        .alert {
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 4px solid;
+        }
+
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.1);
+            border-color: var(--warning);
+            color: var(--warning);
+        }
+
+        .alert-danger {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: var(--success);
+            color: var(--success);
+        }
+
+        .stats-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+        }
+
+        .stats-table th,
+        .stats-table td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stats-table th {
+            background: var(--bg-tertiary);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .stats-table td {
+            font-size: 14px;
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-success {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+
+        .badge-warning {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+
+        .badge-danger {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+        }
+
+        /* Conversaciones */
+        .conversation-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .conversation-card:hover {
+            transform: translateX(4px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        .conversation-card.active {
+            border-color: var(--primary);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .conversation-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .conversation-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .conversation-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .conversation-info {
+            flex: 1;
+        }
+
+        .conversation-id {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .conversation-time {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .conversation-stats {
+            display: flex;
+            gap: 12px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .conversation-stat {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .conversation-messages {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        .conversation-message {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            padding: 8px 12px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            border-left: 3px solid var(--primary);
+        }
+
+        .conversation-message:last-child {
+            margin-bottom: 0;
+        }
+
+        .message-user {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .message-text {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .expand-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 12px;
+            padding: 4px 8px;
+            margin-top: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .expand-btn:hover {
+            color: var(--primary-dark);
+        }
+
+        /* Responsive Design - Mobile First */
+        @media (max-width: 768px) {
+            /* Contenedor principal */
+            .container {
+                padding: 12px;
+                max-width: 100%;
+            }
+
+            /* Header */
+            .header {
+                padding: 16px;
+                margin-bottom: 16px;
+                border-radius: 12px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header h1 {
+                font-size: 20px;
+                width: 100%;
+            }
+
+            .status-indicator {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+
+            /* Métricas Grid */
+            .metrics-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                margin-bottom: 16px;
+            }
+
+            .metric-card {
+                padding: 16px;
+                border-radius: 12px;
+            }
+
+            .metric-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+
+            .metric-value {
+                font-size: 28px;
+            }
+
+            .metric-label {
+                font-size: 13px;
+            }
+
+            /* Secciones */
+            .section {
+                padding: 16px;
+                margin-bottom: 16px;
+                border-radius: 12px;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .section-title {
+                font-size: 18px;
+            }
+
+            /* Charts */
+            .chart-container {
+                height: 250px;
+                margin-top: 12px;
+            }
+
+            /* Control Panel */
+            .control-panel {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                margin-bottom: 16px;
+            }
+
+            .control-card {
+                padding: 16px;
+            }
+
+            .control-label {
+                font-size: 13px;
+            }
+
+            .control-input {
+                padding: 10px;
+                font-size: 14px;
+            }
+
+            /* Botones */
+            .btn {
+                width: 100%;
+                justify-content: center;
+                padding: 12px 16px;
+                font-size: 14px;
+            }
+
+            .section-header .btn {
+                width: auto;
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+
+            /* Tablas */
+            .stats-table {
+                font-size: 12px;
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+
+            .stats-table thead {
+                display: none;
+            }
+
+            .stats-table tr {
+                display: block;
+                margin-bottom: 12px;
+                background: var(--bg-secondary);
+                border-radius: 8px;
+                padding: 12px;
+                border: 1px solid var(--border);
+            }
+
+            .stats-table td {
+                display: block;
+                text-align: right;
+                padding: 8px 0;
+                border-bottom: none;
+                position: relative;
+                padding-left: 50%;
+            }
+
+            .stats-table td::before {
+                content: attr(data-label);
+                position: absolute;
+                left: 0;
+                width: 45%;
+                padding-left: 0;
+                font-weight: 600;
+                text-align: left;
+                color: var(--text-secondary);
+            }
+
+            /* Logs */
+            .log-container {
+                max-height: 300px;
+                padding: 12px;
+                font-size: 11px;
+            }
+
+            .log-entry {
+                padding: 6px;
+                font-size: 11px;
+            }
+
+            /* Conversaciones */
+            .conversation-card {
+                padding: 12px;
+                border-radius: 8px;
+                margin-bottom: 8px;
+            }
+
+            .conversation-avatar {
+                width: 36px;
+                height: 36px;
+                font-size: 14px;
+            }
+
+            .conversation-id {
+                font-size: 13px;
+            }
+
+            .conversation-time {
+                font-size: 11px;
+            }
+
+            .conversation-stats {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .conversation-stat {
+                font-size: 11px;
+            }
+
+            .conversation-message {
+                font-size: 12px;
+                padding: 6px 10px;
+            }
+
+            /* Alertas */
+            .alert {
+                padding: 12px;
+                font-size: 13px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            /* Progress bar */
+            .progress-bar {
+                height: 6px;
+            }
+
+            /* Badges */
+            .badge {
+                font-size: 10px;
+                padding: 3px 6px;
+            }
+        }
+
+        /* Tablets y pantallas medianas */
+        @media (max-width: 1024px) and (min-width: 769px) {
+            .container {
+                padding: 16px;
+            }
+
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .control-panel {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .chart-container {
+                height: 300px;
+            }
+        }
+
+        /* Pantallas muy pequeñas */
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 18px;
+            }
+
+            .metric-value {
+                font-size: 24px;
+            }
+
+            .section-title {
+                font-size: 16px;
+            }
+
+            .chart-container {
+                height: 200px;
+            }
+
+            .control-input {
+                font-size: 13px;
+            }
+
+            .btn {
+                padding: 10px 14px;
+                font-size: 13px;
+            }
+        }
+
+        /* Landscape móvil */
+        @media (max-width: 768px) and (orientation: landscape) {
+            .chart-container {
+                height: 220px;
+            }
+
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Mejoras de accesibilidad táctil para móviles */
+        @media (max-width: 768px) {
+            /* Aumentar área táctil de botones y elementos interactivos */
+            .btn, 
+            button,
+            .conversation-card,
+            .expand-btn {
+                min-height: 44px; /* Recomendación de Apple para área táctil */
+                touch-action: manipulation; /* Elimina delay de 300ms en móviles */
+            }
+
+            /* Mejorar scroll en contenedores */
+            .log-container {
+                -webkit-overflow-scrolling: touch; /* Scroll suave en iOS */
+            }
+
+            /* Evitar zoom no deseado en inputs */
+            .control-input,
+            input,
+            select,
+            textarea {
+                font-size: 16px !important; /* Previene zoom automático en iOS */
+            }
+
+            /* Mejorar usabilidad de las tablas en móvil */
+            .stats-table {
+                -webkit-overflow-scrolling: touch;
+            }
+
+            /* Optimizar animaciones para móviles */
+            .metric-card:hover,
+            .conversation-card:hover,
+            .btn:hover {
+                transform: none; /* Desactivar transformaciones hover en móvil */
+            }
+
+            .metric-card:active,
+            .btn:active {
+                transform: scale(0.98);
+                transition: transform 0.1s ease;
+            }
+
+            /* Mejorar separación para facilitar toque */
+            .conversation-stats {
+                margin-top: 8px;
+            }
+
+            /* Hacer el header más compacto pero táctil */
+            .header {
+                position: sticky;
+                top: 0;
+                z-index: 100;
+                backdrop-filter: blur(10px);
+                background: rgba(30, 41, 59, 0.95);
+            }
+
+            /* Optimizar gráficos para móvil */
+            canvas {
+                max-width: 100%;
+                height: auto !important;
+            }
+
+            /* Mejorar legibilidad de texto en móvil */
+            body {
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+                text-size-adjust: 100%;
+                -webkit-text-size-adjust: 100%;
+            }
+
+            /* Ocultar elementos no esenciales en pantallas muy pequeñas */
+            @media (max-width: 380px) {
+                .metric-trend {
+                    display: none;
+                }
+                
+                .conversation-stats .conversation-stat:nth-child(n+3) {
+                    display: none;
+                }
+            }
+
+            /* Mejorar espaciado de elementos para facilitar scroll */
+            .section + .section {
+                margin-top: 16px;
+            }
+
+            /* Hacer botones de acción más visibles */
+            .section-header .btn {
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            }
+
+            /* Optimizar modal/overlays para móvil si existen */
+            [role="dialog"],
+            .modal {
+                max-width: 95vw !important;
+                max-height: 90vh !important;
+                margin: auto;
+            }
+        }
+
+        /* Optimizaciones específicas para iOS */
+        @supports (-webkit-touch-callout: none) {
+            @media (max-width: 768px) {
+                .container {
+                    padding-bottom: env(safe-area-inset-bottom, 20px);
+                }
+
+                .header {
+                    padding-top: max(16px, env(safe-area-inset-top));
+                }
+            }
+        }
+
+        /* Modo oscuro adicional para OLED (ahorro de batería) */
+        @media (prefers-color-scheme: dark) and (max-width: 768px) {
+            :root {
+                --bg-primary: #000000;
+                --bg-secondary: #111111;
+            }
+        }
+
+        /* Reducir animaciones si el usuario lo prefiere */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Print styles para móvil */
+        @media print {
+            .header,
+            .control-panel,
+            .btn {
+                display: none !important;
+            }
+
+            .section {
+                page-break-inside: avoid;
+                border: 1px solid #ccc;
+            }
+
+            body {
+                background: white;
+                color: black;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <div>
+                    <h1>
+                        <i class="fas fa-tachometer-alt" style="color: var(--primary);"></i>
+                        Panel de Rendimiento y Estrés
+                    </h1>
+                    <p style="color: var(--text-secondary); margin-top: 8px;">
+                        Monitoreo profesional en tiempo real del chatbot ST Assistant
+                    </p>
+                </div>
+                <div class="status-indicator">
+                    <div class="status-dot"></div>
+                    <span id="systemStatus">Sistema Activo</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Métricas en Tiempo Real -->
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                </div>
+                <div class="metric-value" id="activeUsers">0</div>
+                <div class="metric-label">Usuarios Simultáneos</div>
+                <div class="metric-trend up">
+                    <i class="fas fa-arrow-up"></i>
+                    <span id="usersTrend">+0%</span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                </div>
+                <div class="metric-value" id="responseTime">0ms</div>
+                <div class="metric-label">Tiempo de Respuesta</div>
+                <div class="metric-trend" id="responseTrend">
+                    <i class="fas fa-minus"></i>
+                    <span>0ms</span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                </div>
+                <div class="metric-value" id="cpuUsage">0%</div>
+                <div class="metric-label">Uso de CPU (Estimado)</div>
+                <div class="metric-trend" id="cpuTrend">
+                    <i class="fas fa-minus"></i>
+                    <span>0%</span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9);">
+                        <i class="fas fa-memory"></i>
+                    </div>
+                </div>
+                <div class="metric-value" id="memoryUsage">0MB</div>
+                <div class="metric-label">Memoria Utilizada</div>
+                <div class="metric-trend" id="memoryTrend">
+                    <i class="fas fa-minus"></i>
+                    <span>0MB</span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon" style="background: linear-gradient(135deg, #ec4899, #be185d);">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                </div>
+                <div class="metric-value" id="requestsPerMinute">0</div>
+                <div class="metric-label">Peticiones/Minuto</div>
+                <div class="metric-trend up">
+                    <i class="fas fa-arrow-up"></i>
+                    <span id="requestsTrend">+0</span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon" style="background: linear-gradient(135deg, #ef4444, #dc2626);">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                </div>
+                <div class="metric-value" id="errorRate">0%</div>
+                <div class="metric-label">Tasa de Errores</div>
+                <div class="metric-trend" id="errorTrend">
+                    <i class="fas fa-check"></i>
+                    <span>Estable</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alertas del Sistema -->
+        <div id="alertsContainer"></div>
+
+        <!-- Estadísticas del Día -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-calendar-day"></i>
+                    Estadísticas del Día
+                </h2>
+                <button class="btn btn-secondary" onclick="refreshConversations()">
+                    <i class="fas fa-sync"></i>
+                    Actualizar
+                </button>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px;">
+                <div style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); padding: 20px; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 36px; font-weight: 800; margin-bottom: 4px;" id="totalConversationsToday">0</div>
+                    <div style="font-size: 14px; opacity: 0.9;">Conversaciones Hoy</div>
+                </div>
+                <div style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); padding: 20px; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 36px; font-weight: 800; margin-bottom: 4px;" id="activeConversationsNow">0</div>
+                    <div style="font-size: 14px; opacity: 0.9;">Conversaciones Activas</div>
+                </div>
+                <div style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); padding: 20px; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 36px; font-weight: 800; margin-bottom: 4px;" id="messagesCountToday">0</div>
+                    <div style="font-size: 14px; opacity: 0.9;">Mensajes del Día</div>
+                </div>
+                <div style="background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); padding: 20px; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 36px; font-weight: 800; margin-bottom: 4px;" id="avgResponseTimeToday">0ms</div>
+                    <div style="font-size: 14px; opacity: 0.9;">Tiempo Promedio</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estado Detallado del Servidor -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-server"></i>
+                    Estado Detallado del Servidor (Tiempo Real)
+                </h2>
+                <div id="serverHealthBadge" class="badge badge-success">Saludable</div>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;">
+                <!-- CPU -->
+                <div style="background: var(--bg-secondary); padding: 20px; border-radius: 12px; border: 2px solid var(--border);" id="cpuCard">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                        <div style="width: 48px; height: 48px; border-radius: 10px; background: linear-gradient(135deg, #f59e0b, #d97706); display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-microchip" style="font-size: 20px;"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 700; font-size: 16px;">CPU Usage</div>
+                            <div style="font-size: 12px; color: var(--text-muted);" id="cpuStatus">Normal</div>
+                        </div>
+                        <div style="font-size: 28px; font-weight: 800;" id="cpuDisplay">0%</div>
+                    </div>
+                    <div class="progress-bar" style="height: 12px;">
+                        <div class="progress-fill" id="cpuProgress" style="width: 0%; background: linear-gradient(90deg, #f59e0b, #d97706);"></div>
+                    </div>
+                </div>
+
+                <!-- Memoria -->
+                <div style="background: var(--bg-secondary); padding: 20px; border-radius: 12px; border: 2px solid var(--border);" id="memoryCard">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                        <div style="width: 48px; height: 48px; border-radius: 10px; background: linear-gradient(135deg, #8b5cf6, #6d28d9); display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-memory" style="font-size: 20px;"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 700; font-size: 16px;">Memoria RAM</div>
+                            <div style="font-size: 12px; color: var(--text-muted);" id="memoryStatus">Normal</div>
+                        </div>
+                        <div style="font-size: 28px; font-weight: 800;" id="memoryDisplay">0%</div>
+                    </div>
+                    <div class="progress-bar" style="height: 12px;">
+                        <div class="progress-fill" id="memoryProgress" style="width: 0%; background: linear-gradient(90deg, #8b5cf6, #6d28d9);"></div>
+                    </div>
+                    <div style="font-size: 12px; color: var(--text-secondary); margin-top: 8px;" id="memoryDetails">
+                        0 MB / 0 MB
+                    </div>
+                </div>
+
+                <!-- Disco -->
+                <div style="background: var(--bg-secondary); padding: 20px; border-radius: 12px; border: 2px solid var(--border);" id="diskCard">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                        <div style="width: 48px; height: 48px; border-radius: 10px; background: linear-gradient(135deg, #ec4899, #be185d); display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-hdd" style="font-size: 20px;"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 700; font-size: 16px;">Almacenamiento</div>
+                            <div style="font-size: 12px; color: var(--text-muted);" id="diskStatus">Normal</div>
+                        </div>
+                        <div style="font-size: 28px; font-weight: 800;" id="diskDisplay">0%</div>
+                    </div>
+                    <div class="progress-bar" style="height: 12px;">
+                        <div class="progress-fill" id="diskProgress" style="width: 0%; background: linear-gradient(90deg, #ec4899, #be185d);"></div>
+                    </div>
+                    <div style="font-size: 12px; color: var(--text-secondary); margin-top: 8px;" id="diskDetails">
+                        0 GB / 0 GB
+                    </div>
+                </div>
+
+                <!-- Procesos PHP -->
+                <div style="background: var(--bg-secondary); padding: 20px; border-radius: 12px; border: 2px solid var(--border);">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                        <div style="width: 48px; height: 48px; border-radius: 10px; background: linear-gradient(135deg, #3b82f6, #1d4ed8); display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-cogs" style="font-size: 20px;"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 700; font-size: 16px;">Procesos PHP</div>
+                            <div style="font-size: 12px; color: var(--text-muted);">Activos</div>
+                        </div>
+                        <div style="font-size: 28px; font-weight: 800;" id="processesDisplay">0</div>
+                    </div>
+                    <div style="font-size: 12px; color: var(--text-secondary);">
+                        <div><strong>PHP:</strong> <span id="phpVersion">-</span></div>
+                        <div><strong>Uptime:</strong> <span id="serverUptime">-</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Conversaciones en Tiempo Real -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-comments"></i>
+                    Conversaciones Recientes (Ordenadas por Actividad)
+                </h2>
+                <div style="display: flex; gap: 8px;">
+                    <select id="conversationFilter" class="control-input" style="width: auto;" onchange="filterConversations()">
+                        <option value="all">Todas</option>
+                        <option value="today">Hoy</option>
+                        <option value="hour">Última Hora</option>
+                        <option value="active">Solo Activas</option>
+                    </select>
+                    <select id="conversationSort" class="control-input" style="width: auto;" onchange="sortConversations()">
+                        <option value="recent">Más Reciente</option>
+                        <option value="messages">Más Mensajes</option>
+                        <option value="duration">Mayor Duración</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div id="conversationsContainer" style="max-height: 600px; overflow-y: auto;">
+                <div style="text-align: center; padding: 40px; color: var(--text-muted);">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 32px; margin-bottom: 16px;"></i>
+                    <div>Cargando conversaciones...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel de Control de Pruebas -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-flask"></i>
+                    Estado de Pruebas de Estrés
+                </h2>
+            </div>
+
+            <div style="background: var(--bg-tertiary); border: 2px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                    <div style="width: 12px; height: 12px; border-radius: 50%; background: var(--text-muted);" id="testStatusDot"></div>
+                    <div>
+                        <div style="font-weight: 700; font-size: 18px;" id="testStatusText">No hay pruebas en ejecución</div>
+                        <div style="font-size: 14px; color: var(--text-secondary);" id="testStatusDetail">Las métricas se actualizarán cuando se inicie una prueba</div>
+                    </div>
+                </div>
+                
+                <div id="testConfigInfo" style="display: none; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;">
+                        <div>
+                            <div style="font-size: 11px; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 4px;">Usuarios</div>
+                            <div style="font-size: 20px; font-weight: 700;" id="configUsers">-</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 11px; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 4px;">Duración</div>
+                            <div style="font-size: 20px; font-weight: 700;" id="configDuration">-</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 11px; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 4px;">Intervalo</div>
+                            <div style="font-size: 20px; font-weight: 700;" id="configInterval">-</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <button class="btn btn-primary" onclick="openStressTestRunner()">
+                    <i class="fas fa-external-link-alt"></i>
+                    Abrir Ejecutor de Pruebas
+                </button>
+                <button class="btn btn-secondary" onclick="resetMetrics()">
+                    <i class="fas fa-redo"></i>
+                    Reiniciar Métricas
+                </button>
+                <button class="btn btn-warning" onclick="exportResults()">
+                    <i class="fas fa-download"></i>
+                    Exportar Resultados
+                </button>
+            </div>
+        </div>
+
+        <!-- Gráficos en Tiempo Real -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-chart-line"></i>
+                    Métricas de Rendimiento en Tiempo Real
+                </h2>
+            </div>
+            <div class="chart-container">
+                <canvas id="performanceChart"></canvas>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); gap: 24px;">
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-network-wired"></i>
+                        Distribución de Tiempos de Respuesta
+                    </h2>
+                </div>
+                <div class="chart-container">
+                    <canvas id="responseDistChart"></canvas>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-server"></i>
+                        Uso de Recursos del Sistema
+                    </h2>
+                </div>
+                <div class="chart-container">
+                    <canvas id="resourcesChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estadísticas Detalladas -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-table"></i>
+                    Estadísticas Detalladas
+                </h2>
+            </div>
+            <table class="stats-table">
+                <thead>
+                    <tr>
+                        <th>Métrica</th>
+                        <th>Actual</th>
+                        <th>Promedio</th>
+                        <th>Mínimo</th>
+                        <th>Máximo</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody id="statsTableBody">
+                    <tr>
+                        <td data-label="Métrica">Tiempo de Respuesta (ms)</td>
+                        <td data-label="Actual" id="stat-response-current">-</td>
+                        <td data-label="Promedio" id="stat-response-avg">-</td>
+                        <td data-label="Mínimo" id="stat-response-min">-</td>
+                        <td data-label="Máximo" id="stat-response-max">-</td>
+                        <td data-label="Estado"><span class="badge badge-success">Óptimo</span></td>
+                    </tr>
+                    <tr>
+                        <td data-label="Métrica">Usuarios Concurrentes</td>
+                        <td data-label="Actual" id="stat-users-current">-</td>
+                        <td data-label="Promedio" id="stat-users-avg">-</td>
+                        <td data-label="Mínimo" id="stat-users-min">-</td>
+                        <td data-label="Máximo" id="stat-users-max">-</td>
+                        <td data-label="Estado"><span class="badge badge-success">Normal</span></td>
+                    </tr>
+                    <tr>
+                        <td data-label="Métrica">Peticiones/Minuto</td>
+                        <td data-label="Actual" id="stat-req-current">-</td>
+                        <td data-label="Promedio" id="stat-req-avg">-</td>
+                        <td data-label="Mínimo" id="stat-req-min">-</td>
+                        <td data-label="Máximo" id="stat-req-max">-</td>
+                        <td data-label="Estado"><span class="badge badge-success">Estable</span></td>
+                    </tr>
+                    <tr>
+                        <td data-label="Métrica">Tasa de Errores (%)</td>
+                        <td data-label="Actual" id="stat-error-current">-</td>
+                        <td data-label="Promedio" id="stat-error-avg">-</td>
+                        <td data-label="Mínimo" id="stat-error-min">-</td>
+                        <td data-label="Máximo" id="stat-error-max">-</td>
+                        <td data-label="Estado"><span class="badge badge-success">Bajo</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Logs del Sistema -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-terminal"></i>
+                    Logs del Sistema en Tiempo Real
+                </h2>
+                <button class="btn btn-secondary" onclick="clearLogs()">
+                    <i class="fas fa-trash"></i>
+                    Limpiar Logs
+                </button>
+            </div>
+            <div class="log-container" id="logsContainer">
+                <div class="log-entry info">
+                    <div class="timestamp">[00:00:00]</div>
+                    <div>Sistema inicializado y listo para monitoreo</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let performanceChart, responseDistChart, resourcesChart;
+        let metricsData = {
+            timestamps: [],
+            responseTime: [],
+            activeUsers: [],
+            requestsPerMinute: [],
+            cpuUsage: [],
+            memoryUsage: [],
+            errorRate: []
+        };
+        let statsAccumulator = {
+            responseTime: [],
+            activeUsers: [],
+            requestsPerMinute: [],
+            errorRate: []
+        };
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            initCharts();
+            startRealTimeMonitoring();
+            addLog('Sistema de monitoreo iniciado correctamente', 'success');
+        });
+
+        // Inicializar gráficos
+        function initCharts() {
+            // Gráfico de rendimiento
+            const ctxPerf = document.getElementById('performanceChart').getContext('2d');
+            performanceChart = new Chart(ctxPerf, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [
+                        {
+                            label: 'Tiempo de Respuesta (ms)',
+                            data: [],
+                            borderColor: '#10b981',
+                            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        },
+                        {
+                            label: 'Usuarios Activos',
+                            data: [],
+                            borderColor: '#3b82f6',
+                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                            tension: 0.4,
+                            fill: true,
+                            yAxisID: 'y1'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        intersect: false,
+                        mode: 'index'
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#f1f5f9'
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: { color: '#94a3b8' },
+                            grid: { color: '#334155' }
+                        },
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            ticks: { color: '#94a3b8' },
+                            grid: { color: '#334155' }
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            ticks: { color: '#94a3b8' },
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+
+            // Gráfico de distribución
+            const ctxDist = document.getElementById('responseDistChart').getContext('2d');
+            responseDistChart = new Chart(ctxDist, {
+                type: 'bar',
+                data: {
+                    labels: ['<100ms', '100-200ms', '200-500ms', '500-1000ms', '>1000ms'],
+                    datasets: [{
+                        label: 'Frecuencia',
+                        data: [0, 0, 0, 0, 0],
+                        backgroundColor: [
+                            'rgba(16, 185, 129, 0.8)',
+                            'rgba(59, 130, 246, 0.8)',
+                            'rgba(245, 158, 11, 0.8)',
+                            'rgba(239, 68, 68, 0.8)',
+                            'rgba(220, 38, 38, 0.8)'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: { color: '#f1f5f9' }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: { color: '#94a3b8' },
+                            grid: { color: '#334155' }
+                        },
+                        y: {
+                            ticks: { color: '#94a3b8' },
+                            grid: { color: '#334155' }
+                        }
+                    }
+                }
+            });
+
+            // Gráfico de recursos
+            const ctxRes = document.getElementById('resourcesChart').getContext('2d');
+            resourcesChart = new Chart(ctxRes, {
+                type: 'doughnut',
+                data: {
+                    labels: ['CPU Usado', 'CPU Libre', 'Memoria Usada', 'Memoria Libre'],
+                    datasets: [{
+                        data: [25, 75, 40, 60],
+                        backgroundColor: [
+                            'rgba(239, 68, 68, 0.8)',
+                            'rgba(16, 185, 129, 0.3)',
+                            'rgba(139, 92, 246, 0.8)',
+                            'rgba(59, 130, 246, 0.3)'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: { color: '#f1f5f9' }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Monitoreo en tiempo real
+        function startRealTimeMonitoring() {
+            fetchRealTimeMetrics(); // Cargar inmediatamente
+            setInterval(async () => {
+                await fetchRealTimeMetrics();
+            }, 3000); // Actualizar cada 3 segundos
+        }
+
+        async function fetchRealTimeMetrics() {
+            try {
+                const response = await fetch('get_server_metrics.php');
+                const data = await response.json();
+
+                if (data.success) {
+                    // Obtener métricas reales del servidor
+                    const cpu = data.server.cpu.usage_percent;
+                    const memory = data.server.memory.used_mb;
+                    const responseTime = data.chatbot.avg_response_time || 0;
+                    const activeUsers = data.chatbot.active_users || 0; // Usar active_users en lugar de active_conversations
+                    const rpm = data.chatbot.requests_per_minute;
+                    const errorRate = data.chatbot.error_rate;
+
+                    updateMetrics(responseTime, activeUsers, cpu, memory, rpm, errorRate);
+                    updateServerHealth(data.server);
+                    
+                    // Log para debug
+                    console.log('Usuarios activos:', activeUsers, 'Conversaciones activas:', data.chatbot.active_conversations);
+                    
+                    // Verificar estado crítico
+                    if (data.server.cpu.status === 'critical') {
+                        showAlert('⚠️ CPU en nivel crítico: ' + cpu.toFixed(1) + '%', 'danger');
+                    }
+                    if (data.server.memory.status === 'critical') {
+                        showAlert('⚠️ Memoria en nivel crítico: ' + data.server.memory.usage_percent.toFixed(1) + '%', 'danger');
+                    }
+                    if (data.server.disk.status === 'critical') {
+                        showAlert('⚠️ Disco en nivel crítico: ' + data.server.disk.usage_percent.toFixed(1) + '%', 'danger');
+                    }
+                } else {
+                    console.error('Error en respuesta del servidor:', data.error);
+                    addLog('Error al obtener métricas del servidor: ' + (data.error || 'Unknown'), 'error');
+                }
+            } catch (error) {
+                console.error('Error fetching metrics:', error);
+                addLog('Error de conexión al obtener métricas: ' + error.message, 'error');
+            }
+        }
+
+        function updateServerHealth(serverData) {
+            const healthScore = serverData.health.score;
+            const healthStatus = serverData.health.status;
+            const statusIndicator = document.getElementById('systemStatus');
+            const healthBadge = document.getElementById('serverHealthBadge');
+            
+            // Actualizar indicador principal
+            if (healthStatus === 'critical') {
+                statusIndicator.textContent = '⚠️ Sistema en Estado Crítico';
+                statusIndicator.parentElement.style.background = 'rgba(239, 68, 68, 0.1)';
+                statusIndicator.parentElement.style.borderColor = 'var(--danger)';
+                healthBadge.className = 'badge badge-danger';
+                healthBadge.textContent = '🔴 Crítico (' + healthScore + '%)';
+            } else if (healthStatus === 'warning') {
+                statusIndicator.textContent = '⚡ Sistema con Carga Alta';
+                statusIndicator.parentElement.style.background = 'rgba(245, 158, 11, 0.1)';
+                statusIndicator.parentElement.style.borderColor = 'var(--warning)';
+                healthBadge.className = 'badge badge-warning';
+                healthBadge.textContent = '🟡 Advertencia (' + healthScore + '%)';
+            } else {
+                statusIndicator.textContent = '✓ Sistema Activo (Salud: ' + healthScore + '%)';
+                statusIndicator.parentElement.style.background = 'rgba(16, 185, 129, 0.1)';
+                statusIndicator.parentElement.style.borderColor = 'var(--primary)';
+                healthBadge.className = 'badge badge-success';
+                healthBadge.textContent = '🟢 Saludable (' + healthScore + '%)';
+            }
+
+            // Actualizar CPU
+            updateResourceCard(
+                'cpu',
+                serverData.cpu.usage_percent,
+                serverData.cpu.status
+            );
+
+            // Actualizar Memoria
+            updateResourceCard(
+                'memory',
+                serverData.memory.usage_percent,
+                serverData.memory.status,
+                `${serverData.memory.used_mb.toFixed(0)} MB / ${serverData.memory.total_mb.toFixed(0)} MB`
+            );
+
+            // Actualizar Disco
+            updateResourceCard(
+                'disk',
+                serverData.disk.usage_percent,
+                serverData.disk.status,
+                `${serverData.disk.used_gb.toFixed(1)} GB / ${serverData.disk.total_gb.toFixed(1)} GB`
+            );
+
+            // Actualizar Procesos
+            document.getElementById('processesDisplay').textContent = serverData.processes.php_active;
+            document.getElementById('phpVersion').textContent = 'PHP (información en info)';
+            document.getElementById('serverUptime').textContent = serverData.uptime || 'N/A';
+        }
+
+        function updateResourceCard(resource, percentage, status, detailsText = '') {
+            const display = document.getElementById(resource + 'Display');
+            const progress = document.getElementById(resource + 'Progress');
+            const statusEl = document.getElementById(resource + 'Status');
+            const card = document.getElementById(resource + 'Card');
+            const details = document.getElementById(resource + 'Details');
+
+            // Actualizar valores
+            if (display) display.textContent = percentage.toFixed(1) + '%';
+            if (progress) progress.style.width = Math.min(percentage, 100) + '%';
+            if (details && detailsText) details.textContent = detailsText;
+
+            // Actualizar estado y colores
+            if (card) {
+                card.style.borderColor = 'var(--border)';
+                if (status === 'critical') {
+                    card.style.borderColor = 'var(--danger)';
+                    card.style.boxShadow = '0 0 20px rgba(239, 68, 68, 0.3)';
+                    if (statusEl) statusEl.textContent = '🔴 Crítico';
+                } else if (status === 'warning') {
+                    card.style.borderColor = 'var(--warning)';
+                    card.style.boxShadow = '0 0 15px rgba(245, 158, 11, 0.2)';
+                    if (statusEl) statusEl.textContent = '🟡 Alto';
+                } else {
+                    card.style.boxShadow = 'none';
+                    if (statusEl) statusEl.textContent = '🟢 Normal';
+                }
+            }
+
+            // Cambiar color de la barra según el estado
+            if (progress) {
+                if (status === 'critical') {
+                    progress.style.background = 'linear-gradient(90deg, #ef4444, #dc2626)';
+                } else if (status === 'warning') {
+                    progress.style.background = 'linear-gradient(90deg, #f59e0b, #d97706)';
+                } else {
+                    // Mantener el color original según el recurso
+                    if (resource === 'cpu') {
+                        progress.style.background = 'linear-gradient(90deg, #f59e0b, #d97706)';
+                    } else if (resource === 'memory') {
+                        progress.style.background = 'linear-gradient(90deg, #8b5cf6, #6d28d9)';
+                    } else if (resource === 'disk') {
+                        progress.style.background = 'linear-gradient(90deg, #ec4899, #be185d)';
+                    }
+                }
+            }
+        }
+
+        function updateMetrics(responseTime, activeUsers, cpu, memory, rpm, errorRate) {
+            // Actualizar tarjetas de métricas
+            document.getElementById('activeUsers').textContent = activeUsers;
+            document.getElementById('responseTime').textContent = Math.round(responseTime) + 'ms';
+            document.getElementById('cpuUsage').textContent = Math.round(cpu) + '%';
+            document.getElementById('memoryUsage').textContent = Math.round(memory) + 'MB';
+            document.getElementById('requestsPerMinute').textContent = rpm;
+            document.getElementById('errorRate').textContent = errorRate.toFixed(1) + '%';
+
+            // Actualizar estilos según el estado crítico
+            updateMetricCardStatus('cpuUsage', cpu, 60, 80);
+            updateMetricCardStatus('memoryUsage', (memory / 16384) * 100, 70, 90); // Asumiendo 16GB RAM
+            updateMetricCardStatus('errorRate', errorRate, 3, 5);
+
+            // Actualizar tendencias
+            updateTrends(responseTime, cpu, errorRate);
+
+            // Agregar a datos históricos
+            const timestamp = new Date().toLocaleTimeString();
+            metricsData.timestamps.push(timestamp);
+            metricsData.responseTime.push(responseTime);
+            metricsData.activeUsers.push(activeUsers);
+            metricsData.cpuUsage.push(cpu);
+            metricsData.memoryUsage.push(memory);
+            metricsData.requestsPerMinute.push(rpm);
+            metricsData.errorRate.push(errorRate);
+
+            // Mantener solo los últimos 50 puntos
+            if (metricsData.timestamps.length > 50) {
+                Object.keys(metricsData).forEach(key => metricsData[key].shift());
+            }
+
+            // Actualizar gráficos
+            updateCharts();
+
+            // Actualizar tabla de estadísticas
+            updateStatsTable(responseTime, activeUsers, rpm, errorRate);
+
+            // Verificar alertas
+            checkAlerts(responseTime, cpu, errorRate);
+        }
+
+        function updateMetricCardStatus(elementId, value, warningThreshold, criticalThreshold) {
+            const element = document.getElementById(elementId);
+            if (!element) return;
+            
+            const card = element.closest('.metric-card');
+            if (!card) return;
+            
+            // Remover clases anteriores
+            card.classList.remove('warning', 'danger');
+            
+            // Agregar clase según el valor
+            if (value >= criticalThreshold) {
+                card.classList.add('danger');
+            } else if (value >= warningThreshold) {
+                card.classList.add('warning');
+            }
+        }
+
+        function updateTrends(responseTime, cpu, errorRate) {
+            const responseTrend = document.getElementById('responseTrend');
+            if (responseTime < 300) {
+                responseTrend.className = 'metric-trend up';
+                responseTrend.innerHTML = '<i class="fas fa-check"></i><span>Óptimo</span>';
+            } else if (responseTime < 500) {
+                responseTrend.className = 'metric-trend';
+                responseTrend.innerHTML = '<i class="fas fa-minus"></i><span>Normal</span>';
+            } else {
+                responseTrend.className = 'metric-trend down';
+                responseTrend.innerHTML = '<i class="fas fa-arrow-up"></i><span>Lento</span>';
+            }
+
+            const cpuTrend = document.getElementById('cpuTrend');
+            if (cpu < 50) {
+                cpuTrend.className = 'metric-trend up';
+                cpuTrend.innerHTML = '<i class="fas fa-check"></i><span>Normal</span>';
+            } else if (cpu < 75) {
+                cpuTrend.className = 'metric-trend';
+                cpuTrend.innerHTML = '<i class="fas fa-exclamation"></i><span>Alto</span>';
+            } else {
+                cpuTrend.className = 'metric-trend down';
+                cpuTrend.innerHTML = '<i class="fas fa-exclamation-triangle"></i><span>Crítico</span>';
+            }
+        }
+
+        function updateCharts() {
+            // Actualizar gráfico de rendimiento
+            performanceChart.data.labels = metricsData.timestamps;
+            performanceChart.data.datasets[0].data = metricsData.responseTime;
+            performanceChart.data.datasets[1].data = metricsData.activeUsers;
+            performanceChart.update('none');
+
+            // Actualizar distribución de tiempos
+            const distribution = categorizeResponseTimes(metricsData.responseTime);
+            responseDistChart.data.datasets[0].data = distribution;
+            responseDistChart.update('none');
+
+            // Actualizar recursos
+            const avgCpu = average(metricsData.cpuUsage.slice(-10));
+            const avgMem = average(metricsData.memoryUsage.slice(-10));
+            resourcesChart.data.datasets[0].data = [
+                avgCpu,
+                100 - avgCpu,
+                avgMem / 5, // Escalar para visualización
+                100 - (avgMem / 5)
+            ];
+            resourcesChart.update('none');
+        }
+
+        function categorizeResponseTimes(times) {
+            const categories = [0, 0, 0, 0, 0];
+            times.forEach(time => {
+                if (time < 100) categories[0]++;
+                else if (time < 200) categories[1]++;
+                else if (time < 500) categories[2]++;
+                else if (time < 1000) categories[3]++;
+                else categories[4]++;
+            });
+            return categories;
+        }
+
+        function updateStatsTable(responseTime, activeUsers, rpm, errorRate) {
+            statsAccumulator.responseTime.push(responseTime);
+            statsAccumulator.activeUsers.push(activeUsers);
+            statsAccumulator.requestsPerMinute.push(rpm);
+            statsAccumulator.errorRate.push(errorRate);
+
+            document.getElementById('stat-response-current').textContent = Math.round(responseTime);
+            document.getElementById('stat-response-avg').textContent = Math.round(average(statsAccumulator.responseTime));
+            document.getElementById('stat-response-min').textContent = Math.round(Math.min(...statsAccumulator.responseTime));
+            document.getElementById('stat-response-max').textContent = Math.round(Math.max(...statsAccumulator.responseTime));
+
+            document.getElementById('stat-users-current').textContent = activeUsers;
+            document.getElementById('stat-users-avg').textContent = Math.round(average(statsAccumulator.activeUsers));
+            document.getElementById('stat-users-min').textContent = Math.min(...statsAccumulator.activeUsers);
+            document.getElementById('stat-users-max').textContent = Math.max(...statsAccumulator.activeUsers);
+
+            document.getElementById('stat-req-current').textContent = rpm;
+            document.getElementById('stat-req-avg').textContent = Math.round(average(statsAccumulator.requestsPerMinute));
+            document.getElementById('stat-req-min').textContent = Math.min(...statsAccumulator.requestsPerMinute);
+            document.getElementById('stat-req-max').textContent = Math.max(...statsAccumulator.requestsPerMinute);
+
+            document.getElementById('stat-error-current').textContent = errorRate.toFixed(1);
+            document.getElementById('stat-error-avg').textContent = average(statsAccumulator.errorRate).toFixed(1);
+            document.getElementById('stat-error-min').textContent = Math.min(...statsAccumulator.errorRate).toFixed(1);
+            document.getElementById('stat-error-max').textContent = Math.max(...statsAccumulator.errorRate).toFixed(1);
+        }
+
+        function checkAlerts(responseTime, cpu, errorRate) {
+            const container = document.getElementById('alertsContainer');
+
+            if (responseTime > 1000) {
+                showAlert('Tiempo de respuesta crítico: ' + Math.round(responseTime) + 'ms', 'danger');
+            }
+
+            if (cpu > 80) {
+                showAlert('Uso de CPU elevado: ' + Math.round(cpu) + '%', 'warning');
+            }
+
+            if (errorRate > 5) {
+                showAlert('Tasa de errores alta: ' + errorRate.toFixed(1) + '%', 'danger');
+            }
+        }
+
+        function showAlert(message, type) {
+            const container = document.getElementById('alertsContainer');
+            const alertId = 'alert-' + Date.now();
+
+            const alert = document.createElement('div');
+            alert.id = alertId;
+            alert.className = 'alert alert-' + type;
+            alert.innerHTML = `
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(alert);
+
+            setTimeout(() => {
+                const el = document.getElementById(alertId);
+                if (el) el.remove();
+            }, 10000);
+        }
+
+        // Función para abrir el ejecutor de pruebas
+        function openStressTestRunner() {
+            window.open('stress_test_runner.html', '_blank', 'width=900,height=800');
+            addLog('Abriendo ejecutor de pruebas de estrés en nueva ventana...', 'info');
+        }
+
+        // Monitorear estado de pruebas desde localStorage
+        function monitorStressTestStatus() {
+            const isActive = localStorage.getItem('stressTestActive') === 'true';
+            const configStr = localStorage.getItem('stressTestConfig');
+            const statsStr = localStorage.getItem('stressTestStats');
+
+            if (isActive && configStr) {
+                const config = JSON.parse(configStr);
+                const stats = statsStr ? JSON.parse(statsStr) : null;
+
+                // Actualizar UI de estado
+                document.getElementById('testStatusDot').style.background = 'var(--primary)';
+                document.getElementById('testStatusDot').style.animation = 'pulse 2s ease-in-out infinite';
+                document.getElementById('testStatusText').textContent = 'Prueba en ejecución';
+                document.getElementById('testStatusDetail').textContent = 'Los datos se están recopilando en tiempo real';
+                
+                document.getElementById('testConfigInfo').style.display = 'block';
+                document.getElementById('configUsers').textContent = config.concurrentUsers;
+                document.getElementById('configDuration').textContent = config.duration + 's';
+                document.getElementById('configInterval').textContent = config.interval + 'ms';
+
+                // Actualizar métricas si hay estadísticas
+                if (stats) {
+                    const avgResponseTime = stats.responseTimes.length > 0 
+                        ? stats.responseTimes.reduce((a, b) => a + b, 0) / stats.responseTimes.length 
+                        : 0;
+                    
+                    const activeUsers = config.concurrentUsers;
+                    const rpm = stats.totalRequests > 0 
+                        ? (stats.totalRequests / ((Date.now() - stats.startTime) / 60000)) 
+                        : 0;
+                    const errorRate = stats.totalRequests > 0 
+                        ? (stats.failedRequests / stats.totalRequests) * 100 
+                        : 0;
+                    const cpu = 20 + (activeUsers * 1.5) + (Math.random() * 15);
+                    const memory = 100 + (activeUsers * 3) + (Math.random() * 30);
+
+                    updateMetrics(avgResponseTime, activeUsers, cpu, memory, rpm, errorRate);
+                }
+            } else {
+                // Estado inactivo
+                document.getElementById('testStatusDot').style.background = 'var(--text-muted)';
+                document.getElementById('testStatusDot').style.animation = 'none';
+                document.getElementById('testStatusText').textContent = 'No hay pruebas en ejecución';
+                document.getElementById('testStatusDetail').textContent = 'Las métricas se actualizarán cuando se inicie una prueba';
+                document.getElementById('testConfigInfo').style.display = 'none';
+            }
+        }
+
+        // Ejecutar monitoreo cada segundo
+        setInterval(monitorStressTestStatus, 1000);
+
+        function simulateRequest(users) {
+            // Simular tiempo de respuesta basado en carga
+            const baseTime = 150;
+            const loadFactor = users * 10;
+            const randomFactor = Math.random() * 200;
+            return baseTime + loadFactor + randomFactor;
+        }
+
+        function resetMetrics() {
+            metricsData = {
+                timestamps: [],
+                responseTime: [],
+                activeUsers: [],
+                requestsPerMinute: [],
+                cpuUsage: [],
+                memoryUsage: [],
+                errorRate: []
+            };
+            statsAccumulator = {
+                responseTime: [],
+                activeUsers: [],
+                requestsPerMinute: [],
+                errorRate: []
+            };
+            updateCharts();
+            addLog('Métricas reiniciadas', 'info');
+        }
+
+        function exportResults() {
+            const results = {
+                timestamp: new Date().toISOString(),
+                metrics: metricsData,
+                statistics: {
+                    responseTime: {
+                        avg: average(statsAccumulator.responseTime),
+                        min: Math.min(...statsAccumulator.responseTime),
+                        max: Math.max(...statsAccumulator.responseTime)
+                    },
+                    activeUsers: {
+                        avg: average(statsAccumulator.activeUsers),
+                        min: Math.min(...statsAccumulator.activeUsers),
+                        max: Math.max(...statsAccumulator.activeUsers)
+                    },
+                    errorRate: {
+                        avg: average(statsAccumulator.errorRate),
+                        min: Math.min(...statsAccumulator.errorRate),
+                        max: Math.max(...statsAccumulator.errorRate)
+                    }
+                }
+            };
+
+            const blob = new Blob([JSON.stringify(results, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `stress-test-results-${Date.now()}.json`;
+            a.click();
+
+            addLog('Resultados exportados exitosamente', 'success');
+        }
+
+        function addLog(message, type = 'info') {
+            const container = document.getElementById('logsContainer');
+            const timestamp = new Date().toLocaleTimeString();
+
+            const logEntry = document.createElement('div');
+            logEntry.className = 'log-entry ' + type;
+            logEntry.innerHTML = `
+                <div class="timestamp">[${timestamp}]</div>
+                <div>${message}</div>
+            `;
+
+            container.insertBefore(logEntry, container.firstChild);
+
+            // Mantener solo los últimos 100 logs
+            while (container.children.length > 100) {
+                container.removeChild(container.lastChild);
+            }
+        }
+
+        function clearLogs() {
+            document.getElementById('logsContainer').innerHTML = '';
+            addLog('Logs limpiados', 'info');
+        }
+
+        function average(arr) {
+            return arr.length > 0 ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
+        }
+
+        // ============================================
+        // GESTIÓN DE CONVERSACIONES
+        // ============================================
+
+        let conversationsData = [];
+        let currentFilter = 'all';
+        let currentSort = 'recent';
+
+        // Cargar conversaciones al iniciar
+        document.addEventListener('DOMContentLoaded', function() {
+            loadConversations();
+            // Actualizar conversaciones cada 10 segundos
+            setInterval(loadConversations, 10000);
+        });
+
+        async function loadConversations() {
+            try {
+                const response = await fetch('logs/chatbot_logs.json');
+                const logs = await response.json();
+                
+                processConversations(logs);
+                updateDailyStats(logs);
+                renderConversations();
+            } catch (error) {
+                console.error('Error loading conversations:', error);
+                document.getElementById('conversationsContainer').innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: var(--danger);">
+                        <i class="fas fa-exclamation-triangle" style="font-size: 32px; margin-bottom: 16px;"></i>
+                        <div>Error al cargar conversaciones</div>
+                    </div>
+                `;
+            }
+        }
+
+        function processConversations(logs) {
+            const conversationsMap = new Map();
+            
+            logs.forEach(log => {
+                if (log.user_message && log.response) {
+                    const userId = log.user_context?.user_id || 'unknown';
+                    const hash = log.context_hash || 'default';
+                    const conversationId = `${userId}_${hash}`;
+                    
+                    if (!conversationsMap.has(conversationId)) {
+                        conversationsMap.set(conversationId, {
+                            id: conversationId,
+                            userId: userId,
+                            hash: hash,
+                            messages: [],
+                            startTime: new Date(log.timestamp),
+                            lastActivity: new Date(log.timestamp),
+                            totalTokens: 0,
+                            phase: log.user_context?.project_phase || 'N/A'
+                        });
+                    }
+                    
+                    const conversation = conversationsMap.get(conversationId);
+                    conversation.messages.push({
+                        timestamp: new Date(log.timestamp),
+                        userMessage: log.user_message,
+                        botResponse: log.response,
+                        tokens: log.tokens_used || 0,
+                        cached: log.cached || false
+                    });
+                    
+                    conversation.lastActivity = new Date(log.timestamp);
+                    conversation.totalTokens += log.tokens_used || 0;
+                }
+            });
+            
+            conversationsData = Array.from(conversationsMap.values());
+        }
+
+        function updateDailyStats(logs) {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            const todayLogs = logs.filter(log => {
+                const logDate = new Date(log.timestamp);
+                return logDate >= today && log.user_message;
+            });
+            
+            // Conversaciones únicas de hoy
+            const uniqueConversations = new Set();
+            todayLogs.forEach(log => {
+                const hash = log.context_hash || 'default';
+                uniqueConversations.add(hash);
+            });
+            
+            // Conversaciones activas (últimos 5 minutos)
+            const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000);
+            const activeConversations = new Set();
+            logs.filter(log => new Date(log.timestamp) >= fiveMinutesAgo && log.user_message)
+                .forEach(log => activeConversations.add(log.context_hash || 'default'));
+            
+            // Tiempo promedio de respuesta estimado
+            const avgTime = todayLogs.length > 0 ? 
+                (todayLogs.reduce((sum, log) => sum + (log.tokens_used || 0), 0) / todayLogs.length * 0.5) : 0;
+            
+            document.getElementById('totalConversationsToday').textContent = uniqueConversations.size;
+            document.getElementById('activeConversationsNow').textContent = activeConversations.size;
+            document.getElementById('messagesCountToday').textContent = todayLogs.length;
+            document.getElementById('avgResponseTimeToday').textContent = Math.round(avgTime) + 'ms';
+        }
+
+        function renderConversations() {
+            let filtered = filterConversationsData();
+            let sorted = sortConversationsData(filtered);
+            
+            const container = document.getElementById('conversationsContainer');
+            
+            if (sorted.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: var(--text-muted);">
+                        <i class="fas fa-comments-slash" style="font-size: 32px; margin-bottom: 16px;"></i>
+                        <div>No se encontraron conversaciones</div>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = sorted.map(conversation => renderConversationCard(conversation)).join('');
+        }
+
+        function renderConversationCard(conversation) {
+            const isActive = (Date.now() - conversation.lastActivity) < 5 * 60 * 1000;
+            const duration = Math.round((conversation.lastActivity - conversation.startTime) / 1000);
+            const messageCount = conversation.messages.length;
+            
+            // MOSTRAR TODOS LOS MENSAJES (ordenados del más antiguo al más reciente)
+            const allMessages = [...conversation.messages];
+            
+            return `
+                <div class="conversation-card ${isActive ? 'active' : ''}" onclick="toggleConversationExpand('${conversation.id}')">
+                    <div class="conversation-header">
+                        <div class="conversation-user">
+                            <div class="conversation-avatar">
+                                ${conversation.userId.substring(0, 2).toUpperCase()}
+                            </div>
+                            <div class="conversation-info">
+                                <div class="conversation-id">
+                                    <i class="fas fa-user"></i> 
+                                    ${conversation.userId}
+                                    ${isActive ? '<span class="badge badge-success" style="margin-left: 8px;">ACTIVA</span>' : ''}
+                                </div>
+                                <div class="conversation-time">
+                                    <i class="fas fa-clock"></i> 
+                                    Última actividad: ${formatTimeAgo(conversation.lastActivity)}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="conversation-stats">
+                        <div class="conversation-stat">
+                            <i class="fas fa-comment-dots"></i>
+                            <span>${messageCount} mensajes</span>
+                        </div>
+                        <div class="conversation-stat">
+                            <i class="fas fa-hourglass-half"></i>
+                            <span>${formatDuration(duration)}</span>
+                        </div>
+                        <div class="conversation-stat">
+                            <i class="fas fa-coins"></i>
+                            <span>${conversation.totalTokens.toLocaleString()} tokens</span>
+                        </div>
+                        <div class="conversation-stat">
+                            <i class="fas fa-project-diagram"></i>
+                            <span>${conversation.phase}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="conversation-messages" id="messages-${conversation.id}" style="display: none; max-height: 600px; overflow-y: auto;">
+                        <div style="font-size: 12px; color: var(--text-muted); padding: 8px; border-bottom: 1px solid rgba(255,255,255,0.1); text-align: center;">
+                            <i class="fas fa-info-circle"></i> Mostrando todos los ${messageCount} mensajes
+                        </div>
+                        ${allMessages.map((msg, index) => `
+                            <div class="conversation-message" style="border-left: 3px solid ${index % 2 === 0 ? 'var(--primary)' : 'var(--accent)'};">
+                                <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 8px;">
+                                    <i class="fas fa-hashtag"></i> Mensaje ${index + 1} de ${messageCount} · ${formatTime(msg.timestamp)}
+                                </div>
+                                <div class="message-user">
+                                    <i class="fas fa-user"></i> Usuario:
+                                </div>
+                                <div class="message-text" style="white-space: pre-wrap; max-height: none;">
+                                    ${escapeHtml(msg.userMessage)}
+                                </div>
+                                <div class="message-user" style="margin-top: 8px;">
+                                    <i class="fas fa-robot"></i> Bot:
+                                </div>
+                                <div class="message-text" style="white-space: pre-wrap; max-height: none;">
+                                    ${escapeHtml(msg.botResponse)}
+                                </div>
+                                <div style="font-size: 11px; color: var(--text-muted); margin-top: 8px; display: flex; gap: 12px;">
+                                    ${msg.cached ? '<span><i class="fas fa-save"></i> Respuesta en caché</span>' : '<span><i class="fas fa-sparkles"></i> Respuesta nueva</span>'} 
+                                    <span><i class="fas fa-coins"></i> ${msg.tokens} tokens</span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <button class="expand-btn" onclick="event.stopPropagation(); toggleConversationExpand('${conversation.id}')">
+                        <i class="fas fa-chevron-down" id="expand-icon-${conversation.id}"></i>
+                        <span id="expand-text-${conversation.id}">Ver todos los ${messageCount} mensajes</span>
+                    </button>
+                </div>
+            `;
+        }
+
+        function toggleConversationExpand(conversationId) {
+            const messagesDiv = document.getElementById(`messages-${conversationId}`);
+            const icon = document.getElementById(`expand-icon-${conversationId}`);
+            const text = document.getElementById(`expand-text-${conversationId}`);
+            
+            // Obtener el número de mensajes del texto actual
+            const messageCountMatch = text.textContent.match(/\d+/);
+            const messageCount = messageCountMatch ? messageCountMatch[0] : '';
+            
+            if (messagesDiv.style.display === 'none') {
+                messagesDiv.style.display = 'block';
+                icon.className = 'fas fa-chevron-up';
+                text.textContent = 'Ocultar mensajes';
+                // Scroll suave al contenedor de mensajes
+                messagesDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            } else {
+                messagesDiv.style.display = 'none';
+                icon.className = 'fas fa-chevron-down';
+                text.textContent = `Ver todos los ${messageCount} mensajes`;
+            }
+        }
+
+        function filterConversationsData() {
+            const now = Date.now();
+            
+            switch (currentFilter) {
+                case 'today':
+                    const today = new Date();
+                    today.setHours(0, 0, 0, 0);
+                    return conversationsData.filter(c => c.lastActivity >= today);
+                    
+                case 'hour':
+                    const oneHourAgo = now - 60 * 60 * 1000;
+                    return conversationsData.filter(c => c.lastActivity >= oneHourAgo);
+                    
+                case 'active':
+                    const fiveMinutesAgo = now - 5 * 60 * 1000;
+                    return conversationsData.filter(c => c.lastActivity >= fiveMinutesAgo);
+                    
+                default:
+                    return conversationsData;
+            }
+        }
+
+        function sortConversationsData(data) {
+            switch (currentSort) {
+                case 'messages':
+                    return [...data].sort((a, b) => b.messages.length - a.messages.length);
+                    
+                case 'duration':
+                    return [...data].sort((a, b) => {
+                        const durationA = b.lastActivity - b.startTime;
+                        const durationB = a.lastActivity - a.startTime;
+                        return durationA - durationB;
+                    });
+                    
+                case 'recent':
+                default:
+                    return [...data].sort((a, b) => b.lastActivity - a.lastActivity);
+            }
+        }
+
+        function filterConversations() {
+            currentFilter = document.getElementById('conversationFilter').value;
+            renderConversations();
+            addLog(`Filtro aplicado: ${currentFilter}`, 'info');
+        }
+
+        function sortConversations() {
+            currentSort = document.getElementById('conversationSort').value;
+            renderConversations();
+            addLog(`Ordenado por: ${currentSort}`, 'info');
+        }
+
+        function refreshConversations() {
+            addLog('Actualizando conversaciones...', 'info');
+            loadConversations();
+        }
+
+        // Utilidades
+        function formatTimeAgo(date) {
+            const seconds = Math.floor((Date.now() - date) / 1000);
+            
+            if (seconds < 60) return 'hace ' + seconds + 's';
+            if (seconds < 3600) return 'hace ' + Math.floor(seconds / 60) + 'm';
+            if (seconds < 86400) return 'hace ' + Math.floor(seconds / 3600) + 'h';
+            return 'hace ' + Math.floor(seconds / 86400) + 'd';
+        }
+
+        function formatDuration(seconds) {
+            if (seconds < 60) return seconds + 's';
+            if (seconds < 3600) return Math.floor(seconds / 60) + 'm ' + (seconds % 60) + 's';
+            return Math.floor(seconds / 3600) + 'h ' + Math.floor((seconds % 3600) / 60) + 'm';
+        }
+
+        function formatTime(date) {
+            return date.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function truncateText(text, maxLength) {
+            return text.length > maxLength ? text.substring(0, maxLength) + '...' : text;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Optimizaciones para dispositivos móviles
+        (function() {
+            // Detectar si es un dispositivo móvil
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            
+            if (isMobile) {
+                // Prevenir zoom al hacer doble tap en elementos interactivos
+                let lastTouchEnd = 0;
+                document.addEventListener('touchend', function(event) {
+                    const now = Date.now();
+                    if (now - lastTouchEnd <= 300) {
+                        event.preventDefault();
+                    }
+                    lastTouchEnd = now;
+                }, { passive: false });
+
+                // Mejorar rendimiento de scroll
+                if ('scrollBehavior' in document.documentElement.style) {
+                    document.documentElement.style.scrollBehavior = 'smooth';
+                }
+
+                // Ajustar tamaño de fuente en gráficos para móvil
+                if (window.Chart) {
+                    Chart.defaults.font.size = 10;
+                }
+
+                // Agregar clase para CSS específico de móvil
+                document.body.classList.add('is-mobile');
+
+                // Optimizar redimensionamiento de gráficos
+                let resizeTimeout;
+                window.addEventListener('resize', function() {
+                    clearTimeout(resizeTimeout);
+                    resizeTimeout = setTimeout(function() {
+                        if (performanceChart) performanceChart.resize();
+                        if (responseDistChart) responseDistChart.resize();
+                        if (resourcesChart) resourcesChart.resize();
+                    }, 250);
+                });
+
+                // Mejorar scroll en contenedores de logs
+                const logContainers = document.querySelectorAll('.log-container');
+                logContainers.forEach(container => {
+                    container.style.webkitOverflowScrolling = 'touch';
+                });
+
+                // Agregar feedback táctil visual
+                document.addEventListener('touchstart', function(e) {
+                    if (e.target.classList.contains('btn') || 
+                        e.target.classList.contains('conversation-card') ||
+                        e.target.closest('.btn') ||
+                        e.target.closest('.conversation-card')) {
+                        const element = e.target.classList.contains('btn') || 
+                                      e.target.classList.contains('conversation-card') ? 
+                                      e.target : 
+                                      e.target.closest('.btn') || e.target.closest('.conversation-card');
+                        element.style.opacity = '0.7';
+                    }
+                }, { passive: true });
+
+                document.addEventListener('touchend', function(e) {
+                    if (e.target.classList.contains('btn') || 
+                        e.target.classList.contains('conversation-card') ||
+                        e.target.closest('.btn') ||
+                        e.target.closest('.conversation-card')) {
+                        const element = e.target.classList.contains('btn') || 
+                                      e.target.classList.contains('conversation-card') ? 
+                                      e.target : 
+                                      e.target.closest('.btn') || e.target.closest('.conversation-card');
+                        setTimeout(() => {
+                            element.style.opacity = '';
+                        }, 150);
+                    }
+                }, { passive: true });
+
+                console.log('✓ Optimizaciones móviles activadas');
+            }
+
+            // Detectar orientación y ajustar
+            function handleOrientation() {
+                const orientation = window.matchMedia("(orientation: portrait)").matches ? 'portrait' : 'landscape';
+                document.body.setAttribute('data-orientation', orientation);
+                
+                // Ajustar gráficos según orientación
+                setTimeout(() => {
+                    if (performanceChart) performanceChart.resize();
+                    if (responseDistChart) responseDistChart.resize();
+                    if (resourcesChart) resourcesChart.resize();
+                }, 100);
+            }
+
+            // Escuchar cambios de orientación
+            window.addEventListener('orientationchange', handleOrientation);
+            window.matchMedia("(orientation: portrait)").addListener(handleOrientation);
+            handleOrientation();
+
+            // Prevenir comportamiento de pull-to-refresh en algunos navegadores móviles
+            document.body.style.overscrollBehavior = 'contain';
+
+            // Agregar clase para detectar touch support
+            if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
+                document.body.classList.add('touch-enabled');
+            }
+        })();
+    </script>
+</body>
+</html>

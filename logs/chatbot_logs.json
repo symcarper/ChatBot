@@ -1,0 +1,420 @@
+[
+    {
+        "timestamp": "2025-10-17T19:55:43+00:00",
+        "session_id": "d47ab0af39d6fc5c303d0529785df6db57822692325afc772b0f58f90df76737",
+        "conversation_id": "conv_68f29f3c5056b3.91034081_b08a81bd3653268b",
+        "input": "¿Qué es la marca personal?",
+        "response": "La marca personal es la percepción que tienen los demás sobre ti, basada en tus habilidades, valores y experiencias. Es cómo te presentas y destacas en el mercado laboral y personal.\n\n1. **Identida",
+        "context": {
+            "project_phase": "inicio",
+            "last_updated": "2025-10-17T19:55:40+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-10-17T19:56:01+00:00",
+        "session_id": "ca5a6fd4872f52f246b6187768f178563247e60f2217172929934dc18d790e21",
+        "conversation_id": "conv_68f29f5060c2b3.18385579_f62c351bc4a75d50",
+        "input": "Hola, necesito ayuda con mi proyecto de marca personal",
+        "response": "¡Hola! Estoy aquí para ayudarte con tu proyecto de marca personal. ¿En qué fase del proyecto necesitas asistencia?",
+        "context": {
+            "project_phase": "inicio",
+            "last_updated": "2025-10-17T19:56:00+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-10-17T19:56:04+00:00",
+        "session_id": "e98145cc6bf0cf9903ae99f7379b49e5e0f2ee0c7380db6b0faae0cf22cc8de7",
+        "conversation_id": "conv_68f29f51a59727.43889527_73df84200a6505a3",
+        "input": "¿Qué debo incluir en mi estrategia de marca?",
+        "response": "Tu estrategia de marca debe incluir elementos clave que te definan y te diferencien en el mercado. \n\n1. **Identidad de Marca**: Define tu misión, visión y valores.\n2. **Público Objetivo**: Identifi",
+        "context": {
+            "project_phase": "inicio",
+            "last_updated": "2025-10-17T19:56:01+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-10-17T19:56:08+00:00",
+        "session_id": "6b210a8e3ee40858fcd116bd4dc4ed00f8541c4a3d9d42c4c1fd530134f98ac1",
+        "conversation_id": "conv_68f29f550f09c3.49287925_31efdb3b9d51b9ce",
+        "input": "Necesito crear mi plan de acción",
+        "response": "Para crear tu plan de acción en el proyecto 'Marca Personal: Tu Estrategia para el Éxito', sigue estos pasos:\n\n1. **Definir objetivos**: Establece metas claras y específicas que quieras alcanzar.\n2",
+        "context": {
+            "project_phase": "inicio",
+            "last_updated": "2025-10-17T19:56:05+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-10-17T19:56:11+00:00",
+        "session_id": "c8045240028d181d589cbd6567b5d2642d54f543ee566db40063a3fcb3b3fbfe",
+        "conversation_id": "conv_68f29f58a047b8.90082141_b219476f2e4f7714",
+        "input": "¿En qué fase del proyecto estoy?",
+        "response": "Para determinar en qué fase del proyecto \"Marca Personal: Tu Estrategia para el Éxito\" te encuentras, considera el tiempo transcurrido desde el inicio. \n\n1. **Fase 1 (Sem 1-2)**: Análisis organizac",
+        "context": {
+            "project_phase": "inicio",
+            "last_updated": "2025-10-17T19:56:08+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-10-17T19:56:14+00:00",
+        "session_id": "00d0642e606a0e2b61d90bb9faffbcee76f98b432f5433656eb50cf5b4d45a70",
+        "conversation_id": "conv_68f29f5bcfb4c1.90205867_6c38962dc12f3027",
+        "input": "Necesito definir mi propuesta de valor",
+        "response": "Tu propuesta de valor es la razón por la que alguien debería elegirte a ti sobre los demás, destacando tus habilidades y ventajas únicas. \n\n1. Identifica tus habilidades y competencias clave.\n2. A",
+        "context": {
+            "project_phase": "inicio",
+            "last_updated": "2025-10-17T19:56:11+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-10-17T19:56:20+00:00",
+        "session_id": "1bfb691fc2b1600afd95c02afb27f3384427adb7380650679a8265a3c1386d66",
+        "conversation_id": "conv_68f29f5e2b4be2.64977880_531dee4fe42b70ef",
+        "input": "¿Qué debo incluir en mi estrategia de marca?",
+        "response": "Tu estrategia de marca debe incluir elementos clave que definan tu identidad y te diferencien en el mercado. \n\n1. **Identidad de Marca**: Define tu misión, visión y valores.\n2. **Audiencia Objetivo*",
+        "context": {
+            "project_phase": "inicio",
+            "last_updated": "2025-10-17T19:56:14+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-10-17T19:56:22+00:00",
+        "session_id": "c534649341e71eea5cfedac2ca849f778ab69d9975f740ddb83198d1cca497b7",
+        "conversation_id": "conv_68f29f64a66e04.43669174_adeefa2bc05c07f5",
+        "input": "¿Qué es la marca personal?",
+        "response": "La marca personal es la forma en que te presentas y te perciben los demás, combinando tus habilidades, valores y personalidad. Es esencial para destacar en el mercado laboral y crear una identidad ú",
+        "context": {
+            "project_phase": "inicio",
+            "last_updated": "2025-10-17T19:56:20+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-10-17T19:56:23+00:00",
+        "session_id": "a186f9542073d825649eb94d232c9ec781b322ea01e4c2f43dd5923bf75e4703",
+        "conversation_id": "conv_68f29f6706df68.97104611_628ae3ef1266bd2e",
+        "input": "Hola, necesito ayuda con mi proyecto de marca personal",
+        "response": "¡Hola! Estoy aquí para ayudarte con tu proyecto de marca personal. ¿En qué fase del proyecto necesitas asistencia?",
+        "context": {
+            "project_phase": "inicio",
+            "last_updated": "2025-10-17T19:56:23+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-10-17T19:56:24+00:00",
+        "session_id": "32d3b15314bf1399bfab8bbbd4a27659d2f47a0b2a4a6438d62200499595c8c0",
+        "conversation_id": "conv_68f29f680012e2.39266921_cb69132facf55b10",
+        "input": "Hola, necesito ayuda con mi proyecto de marca personal",
+        "response": "¡Hola! Estoy aquí para ayudarte con tu proyecto de marca personal. ¿En qué fase del proyecto necesitas asistencia?",
+        "context": {
+            "project_phase": "inicio",
+            "last_updated": "2025-10-17T19:56:24+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-10-17T19:56:27+00:00",
+        "session_id": "908604d8e7d9ee506fa2a423b53a764ab8af41986d116ab39dc8c11c8770ba0a",
+        "conversation_id": "conv_68f29f691b8ec4.15679355_a9c5e5e2174eccd1",
+        "input": "Necesito definir mi propuesta de valor",
+        "response": "Tu propuesta de valor es la promesa que haces a tus clientes sobre cómo te diferencias de la competencia y qué beneficios específicos ofreces. \n\n1. Identifica tus habilidades y fortalezas únicas.\n",
+        "context": {
+            "project_phase": "inicio",
+            "last_updated": "2025-10-17T19:56:25+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-10-17T19:56:29+00:00",
+        "session_id": "466a9cbba69eec7024a6943c289e8e76065271e559a7648c70493c784c5fafd4",
+        "conversation_id": "conv_68f29f6be8e548.54904915_009ab08324614712",
+        "input": "¿En qué fase del proyecto estoy?",
+        "response": "No tengo información sobre tu progreso específico en el proyecto. Para ayudarte mejor, ¿puedes indicarme en qué parte del proceso te encuentras?",
+        "context": {
+            "project_phase": "inicio",
+            "last_updated": "2025-10-17T19:56:27+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-10-17T19:56:31+00:00",
+        "session_id": "8dadc2c627502659db25077a863f5cace42c1ca601f75a5b0025593f56d0f580",
+        "conversation_id": "conv_68f29f6d5efe41.22726821_ecc913b698bee4f2",
+        "input": "Necesito definir mi propuesta de valor",
+        "response": "Tu propuesta de valor debe destacar lo que te hace único y valioso en el mercado. Es fundamental que refleje tus habilidades, experiencias y lo que puedes ofrecer a tu audiencia.\n\n1. Identifica tus h",
+        "context": {
+            "project_phase": "inicio",
+            "last_updated": "2025-10-17T19:56:29+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-10-17T19:56:37+00:00",
+        "session_id": "e450a1269ae5fd8787f73eaed9e9f686b4ded5ad52e9911eb3ada5b1f11df2cf",
+        "conversation_id": "conv_68f29f6f44a8e3.65079415_f2f804d62aede43f",
+        "input": "Necesito crear mi plan de acción",
+        "response": "Para crear tu plan de acción en el proyecto \"Marca Personal: Tu Estrategia para el Éxito\", sigue estos pasos:\n\n1. **Define tus objetivos**: Establece metas claras y alcanzables.\n2. **Identifica tus ",
+        "context": {
+            "project_phase": "inicio",
+            "last_updated": "2025-10-17T19:56:31+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-10-17T19:56:41+00:00",
+        "session_id": "d06ec8087a158f97b6543c8e8d7fcf5811022f1fd36d68144f7e4bd7a54b3b24",
+        "conversation_id": "conv_68f29f7536bbf1.39156871_d9a083c7f99c3c4e",
+        "input": "¿Cómo creo mi portafolio digital?",
+        "response": "Para crear tu portafolio digital, utiliza herramientas como Canva para diseñarlo de manera atractiva y profesional.\n\n1. **Define tu objetivo**: Determina qué quieres mostrar (habilidades, proyectos,",
+        "context": {
+            "project_phase": "fase3",
+            "last_updated": "2025-10-17T19:56:37+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-10-17T19:56:48+00:00",
+        "session_id": "d97754d1962d001a0db1f121fa5230bf5929a335893720b1de92c96e49b06c3f",
+        "conversation_id": "conv_68f29f7a2162c1.73921144_fcb690da80e43eb6",
+        "input": "¿Qué debo incluir en mi estrategia de marca?",
+        "response": "Tu estrategia de marca debe incluir elementos clave que definan tu identidad y propuesta de valor. \n\n1. **Misión y visión**: ¿Qué quieres lograr y cómo te ves en el futuro?\n2. **Valores**: Princi",
+        "context": {
+            "project_phase": "inicio",
+            "last_updated": "2025-10-17T19:56:42+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-10-17T19:56:52+00:00",
+        "session_id": "dc0cc9b43bda3ee1dbc502463f75232b0e7c2e715df4d499c9a8950512db2328",
+        "conversation_id": "conv_68f29f807b9a63.88952884_025775e6c09af619",
+        "input": "¿Qué debo incluir en mi estrategia de marca?",
+        "response": "Tu estrategia de marca debe incluir elementos clave que te diferencien y te posicionen en el mercado. \n\n1. **Identidad de marca**: Misión, visión y valores.\n2. **Análisis del público objetivo**: D",
+        "context": {
+            "project_phase": "inicio",
+            "last_updated": "2025-10-17T19:56:48+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-10-17T19:56:54+00:00",
+        "session_id": "00b86ec5180d50f0b6c511f1ca3e1b7054af8c23c54d7673dca5beac0e1a123a",
+        "conversation_id": "conv_68f29f85237212.55194651_63bfdc2c849741ba",
+        "input": "Hola, necesito ayuda con mi proyecto de marca personal",
+        "response": "¡Hola! Estoy aquí para ayudarte con tu proyecto de marca personal. ¿En qué fase del proyecto necesitas apoyo?",
+        "context": {
+            "project_phase": "inicio",
+            "last_updated": "2025-10-17T19:56:53+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-10-17T19:56:55+00:00",
+        "session_id": "874b85639f7f470d50f259b670fe6f7544a2e6a084a406e219e2aa54190644c2",
+        "conversation_id": "conv_68f29f8651e6d5.06681834_94c43ea0a873ffa2",
+        "input": "Hola, necesito ayuda con mi proyecto de marca personal",
+        "response": "Claro, estoy aquí para ayudarte con tu proyecto de marca personal. ¿En qué fase del proyecto necesitas asistencia?",
+        "context": {
+            "project_phase": "inicio",
+            "last_updated": "2025-10-17T19:56:54+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-10-17T19:56:59+00:00",
+        "session_id": "f70bd58eb65a748610488a7799e68ecd452f6bc918e3297a435a410e36621964",
+        "conversation_id": "conv_68f29f874d21a2.83393209_4c58a6b6528367c4",
+        "input": "Necesito definir mi propuesta de valor",
+        "response": "Tu propuesta de valor es la declaración que resume por qué un cliente debería elegirte a ti sobre otros. Debe reflejar tus habilidades, experiencias y lo que te hace único en el mercado.\n\nElemento",
+        "context": {
+            "project_phase": "inicio",
+            "last_updated": "2025-10-17T19:56:55+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-10-17T19:57:04+00:00",
+        "session_id": "6e06c3c6e75aca1602469ef0d43a8f9013f95e22b6dfe1d739d26b78e2089ece",
+        "conversation_id": "conv_68f29f8c09ed58.91027824_d486197df919380b",
+        "input": "Ayúdame con mi pitch de ventas",
+        "response": "Para crear un pitch de ventas efectivo, es crucial que comuniques claramente tu propuesta de valor y engages a tu audiencia. \n\n1. **Introducción**: Preséntate y menciona brevemente tu propósito.\n2.",
+        "context": {
+            "project_phase": "inicio",
+            "last_updated": "2025-10-17T19:57:00+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-10-17T19:57:05+00:00",
+        "session_id": "e0afcd46d45c7d391faa77f26c14e43ada1e56caa90fe9eb063fcda97421e85c",
+        "conversation_id": "conv_68f29f904021c5.25836563_1d57822efc6b8469",
+        "input": "Hola, necesito ayuda con mi proyecto de marca personal",
+        "response": "Claro, estoy aquí para ayudarte con tu proyecto de marca personal. ¿En qué fase del proyecto te gustaría enfocarte?",
+        "context": {
+            "project_phase": "inicio",
+            "last_updated": "2025-10-17T19:57:04+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-10-17T19:57:06+00:00",
+        "session_id": "779ea55cc930aa2bb8622257c2887b469999f32f655e6a5437d80113f752ebea",
+        "conversation_id": "conv_68f29f915c45a9.23214491_ba8a78e82c215cdc",
+        "input": "Hola, necesito ayuda con mi proyecto de marca personal",
+        "response": "Claro, estoy aquí para ayudarte con tu proyecto de marca personal. ¿En qué fase del proyecto necesitas apoyo?",
+        "context": {
+            "project_phase": "inicio",
+            "last_updated": "2025-10-17T19:57:05+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-10-17T19:57:10+00:00",
+        "session_id": "01035eafba2ec8c05181792c02880515d16ebcca46b484144f186ac423607b79",
+        "conversation_id": "conv_68f29f92a36571.64107349_f84f25fb7300b726",
+        "input": "¿Qué debo incluir en mi estrategia de marca?",
+        "response": "Tu estrategia de marca debe incluir elementos esenciales que te ayuden a definir y comunicar tu identidad personal. \n\n1. **Identidad personal**: Define tus valores, misión y visión.\n2. **Propuesta d",
+        "context": {
+            "project_phase": "inicio",
+            "last_updated": "2025-10-17T19:57:06+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-10-17T19:57:15+00:00",
+        "session_id": "4a10f3b6ff0be8b2ac6222560f5b7969131fd062dc8188566dd6523b9f5ec2ae",
+        "conversation_id": "conv_68f29f97107f69.94925584_ac22373bc38055e9",
+        "input": "¿Cómo creo mi portafolio digital?",
+        "response": "Para crear tu portafolio digital, utiliza herramientas como Canva para diseñar una presentación atractiva que muestre tus habilidades y logros.\n\n1. Define tu objetivo: ¿Qué quieres comunicar? \n2. ",
+        "context": {
+            "project_phase": "fase3",
+            "last_updated": "2025-10-17T19:57:11+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-10-17T19:57:19+00:00",
+        "session_id": "a59067bf7100ac0ac3429966acd2bf1e5db75d1e6bf0cdfd86a53b597efb12ae",
+        "conversation_id": "conv_68f29f9b48d7a5.39674126_0d96a6d991295b5a",
+        "input": "Ayuda con mi estrategia en redes sociales",
+        "response": "Para desarrollar una estrategia efectiva en redes sociales, es fundamental definir tus objetivos y conocer a tu audiencia.\n\n1. Define tus objetivos: Aumentar seguidores, mejorar engagement, promociona",
+        "context": {
+            "project_phase": "inicio",
+            "last_updated": "2025-10-17T19:57:15+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-10-17T19:57:23+00:00",
+        "session_id": "99a18d43b1fa149e64169175be5a496a90bba72e9ed8da6fdd0ba64610479b8a",
+        "conversation_id": "conv_68f29f9f709ac3.67007141_1aedef60737c343e",
+        "input": "¿Qué debo incluir en mi estrategia de marca?",
+        "response": "Tu estrategia de marca debe incluir los siguientes elementos clave:\n\n1. **Identidad de marca**: Define tu misión, visión y valores.\n2. **Audiencia objetivo**: Identifica a quién te diriges y sus ne",
+        "context": {
+            "project_phase": "inicio",
+            "last_updated": "2025-10-17T19:57:19+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-10-17T19:57:27+00:00",
+        "session_id": "feefa311be4bfcabc5a63f4e393059fac47357efa77919842a840b7fad1cce01",
+        "conversation_id": "conv_68f29fa39e5942.74426968_de2458c9c63bd104",
+        "input": "¿En qué fase del proyecto estoy?",
+        "response": "Para determinar en qué fase del proyecto \"Marca Personal: Tu Estrategia para el Éxito\" te encuentras, considera el siguiente criterio:\n\n1. **Fase 1 (Sem 1-2)**: Análisis organizacional y problema d",
+        "context": {
+            "project_phase": "inicio",
+            "last_updated": "2025-10-17T19:57:23+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-10-17T19:57:30+00:00",
+        "session_id": "efdd5a3758579673fd8884289c1d16073ed4c8414800aa14513fa2fa0b6963e4",
+        "conversation_id": "conv_68f29fa79ad8c2.48046495_693b9f9c56d80bb8",
+        "input": "Necesito definir mi propuesta de valor",
+        "response": "Tu propuesta de valor debe resaltar lo que te diferencia y cómo puedes satisfacer las necesidades de tu público objetivo. Es esencial en la fase 2 del proyecto para el análisis de branding.\n\n1. Ide",
+        "context": {
+            "project_phase": "inicio",
+            "last_updated": "2025-10-17T19:57:27+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-10-17T19:57:35+00:00",
+        "session_id": "e2b8ea76173d7de6ccf9d9bd1de193b1184f291d858ad0a2f92ac2f70442de7b",
+        "conversation_id": "conv_68f29fab01bb39.01309640_75daf185680d565b",
+        "input": "Ayúdame con mi pitch de ventas",
+        "response": "Para crear un pitch de ventas efectivo, es clave que te enfoques en captar la atención y presentar tu propuesta de valor de manera clara. \n\n1. **Introducción**: Comienza con una breve presentación ",
+        "context": {
+            "project_phase": "inicio",
+            "last_updated": "2025-10-17T19:57:31+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-10-17T19:57:38+00:00",
+        "session_id": "567dc9c4a086fd6f390472636f88183f2d2e29bfa083bd48a9b9f276254baa6d",
+        "conversation_id": "conv_68f29faf736136.80888666_f791456ab119e4e0",
+        "input": "¿Cómo identifico mi público objetivo?",
+        "response": "Identificar tu público objetivo es esencial para desarrollar tu marca personal de manera efectiva. \n\n1. Define tus intereses y habilidades: Reflexiona sobre tus pasiones y fortalezas.\n2. Investiga el",
+        "context": {
+            "project_phase": "inicio",
+            "last_updated": "2025-10-17T19:57:35+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-10-18T22:34:01+00:00",
+        "session_id": "9c50814ecf531f506868c76202bf33b1bfead840c1113cb8184627fd3a8b6bf6",
+        "conversation_id": "conv_68f415d6ed20b7.40865074_e52583bf1cd0e9b8",
+        "input": "Quiero comenzar con la Fase 1: Lanzamiento del Proyecto y Exploración.",
+        "response": "En la Fase 1, te enfocarás en el análisis organizacional y en identificar el problema de innovación relacionado con tu marca personal. Esto te ayudará a establecer una base sólida para el resto d",
+        "context": {
+            "project_phase": "fase1",
+            "last_updated": "2025-10-18T22:33:58+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-10-18T22:34:20+00:00",
+        "session_id": "9c50814ecf531f506868c76202bf33b1bfead840c1113cb8184627fd3a8b6bf6",
+        "conversation_id": "conv_68f415e9b59f78.50392126_8d76ba947a6ad26f",
+        "input": "en salud cual podria ser un problema de innovación?",
+        "response": "En el ámbito de la salud, hay varios problemas de innovación que podrías considerar. Aquí te presento algunos ejemplos:\n\n1. **Telemedicina**: Mejorar el acceso a servicios médicos a través de pl",
+        "context": {
+            "project_phase": "fase1",
+            "last_updated": "2025-10-18T22:34:17+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-11-11T12:45:03+00:00",
+        "session_id": "9bc4a31b5815c1dab36956749c5043995b30a8fe6f8bf50b16af4aeff67fdd46",
+        "conversation_id": "conv_69132fcac9e360.25301602_9e2a88d8759d7c52",
+        "input": "Quiero comenzar con la Fase 1: Lanzamiento del Proyecto y Exploración.",
+        "response": "Para la Fase 1, debes centrarte en el análisis organizacional y la identificación de un problema de innovación relacionado con tu marca personal. Esto te ayudará a establecer una base sólida para",
+        "context": {
+            "project_phase": "fase1",
+            "last_updated": "2025-11-11T12:44:58+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-11-11T12:55:45+00:00",
+        "session_id": "9bc4a31b5815c1dab36956749c5043995b30a8fe6f8bf50b16af4aeff67fdd46",
+        "conversation_id": "conv_6913324d1a1fe5.86010971_84e9f82c410f7b3e",
+        "input": "Ayudame a realizar mi proyecto, no entiendo como realziar un analisis foda",
+        "response": "Un análisis FODA te ayudará a identificar tus fortalezas, oportunidades, debilidades y amenazas, lo que es crucial para tu marca personal. Aquí te explico cómo realizarlo.\n\n1. **Fortalezas**: ¿Qu",
+        "context": {
+            "project_phase": "fase1",
+            "last_updated": "2025-11-11T12:55:41+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-11-25T22:52:06+00:00",
+        "session_id": "6780a28eb5cacafbff15760282e7eea0e4553e453db172f7dae458a7f2a43661",
+        "conversation_id": "conv_6926331099eb83.85438082_9063b2fd6b9482b4",
+        "input": "En la fase 2",
+        "response": "En la **Fase 2** (Sem 3-4), el enfoque es investigar sobre branding y el mercado laboral para construir una marca personal sólida. Esto te ayudará a entender cómo posicionarte en el mercado.\n\n**Ele",
+        "context": {
+            "project_phase": "fase2",
+            "last_updated": "2025-11-25T22:52:00+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-11-26T03:27:51+00:00",
+        "session_id": "f0e486b6e09178ee521ae0f34b53d9540417ffc0291dd5740113a1baee2147c5",
+        "conversation_id": "conv_692673b3e30475.33885166_99a49f413c2b988f",
+        "input": "en la fase 2",
+        "response": "En la **Fase 2**, te enfocarás en la investigación de branding y el mercado laboral. Esto es fundamental para construir una marca personal sólida.\n\n**Elementos a considerar:**\n1. **Definir tu propu",
+        "context": {
+            "project_phase": "fase2",
+            "last_updated": "2025-11-26T03:27:47+00:00"
+        }
+    },
+    {
+        "timestamp": "2025-11-26T15:14:16+00:00",
+        "session_id": "a46aa4d77eba37c068f11de258e8e9b471cebb93cc6294a6dc8fc4682fda48a8",
+        "conversation_id": "conv_69271943eb5033.55555725_3aa3d4d1b3933523",
+        "input": "El fase 3",
+        "response": "En la **Fase 3**, te enfocarás en crear tu portafolio digital utilizando Canva y preparar un pitch de 2-3 minutos.\n\n**Elementos para tu portafolio:**\n1. **Diseño atractivo:** Selecciona una plantill",
+        "context": {
+            "project_phase": "fase3",
+            "last_updated": "2025-11-26T15:14:11+00:00"
+        }
+    }
+]

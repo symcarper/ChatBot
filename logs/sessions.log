@@ -1,0 +1,256 @@
+[2025-10-17 16:28:21] [SessionManager] [INFO] ✅ Sesión recuperada: a2dfb5cff562c40a3a35dd07757c54936bb99f1a646af413b988c9f61f644cb1
+[2025-10-17 16:29:53] [SessionManager] [INFO] ✅ Sesión recuperada: a2dfb5cff562c40a3a35dd07757c54936bb99f1a646af413b988c9f61f644cb1
+[2025-10-17 16:29:54] [SessionManager] [INFO] ✅ Sesión recuperada: a2dfb5cff562c40a3a35dd07757c54936bb99f1a646af413b988c9f61f644cb1
+[2025-10-17 16:29:56] [SessionManager] [INFO] ✅ Sesión recuperada: a2dfb5cff562c40a3a35dd07757c54936bb99f1a646af413b988c9f61f644cb1
+[2025-10-17 16:30:08] [SessionManager] [INFO] ✅ Sesión recuperada: a2dfb5cff562c40a3a35dd07757c54936bb99f1a646af413b988c9f61f644cb1
+[2025-10-17 16:30:10] [SessionManager] [INFO] ✅ Sesión recuperada: a2dfb5cff562c40a3a35dd07757c54936bb99f1a646af413b988c9f61f644cb1
+[2025-10-17 16:30:32] [SessionManager] [INFO] ✅ Sesión recuperada: a2dfb5cff562c40a3a35dd07757c54936bb99f1a646af413b988c9f61f644cb1
+[2025-10-17 16:32:23] [SessionManager] [INFO] ✅ Sesión recuperada: a2dfb5cff562c40a3a35dd07757c54936bb99f1a646af413b988c9f61f644cb1
+[2025-10-17 16:33:57] [SessionManager] [INFO] ✅ Sesión recuperada: a2dfb5cff562c40a3a35dd07757c54936bb99f1a646af413b988c9f61f644cb1
+[2025-10-17 16:43:23] [SessionManager] [INFO] ✅ Sesión recuperada: a2dfb5cff562c40a3a35dd07757c54936bb99f1a646af413b988c9f61f644cb1
+[2025-10-17 16:45:00] [SessionManager] [INFO] ✅ Sesión recuperada: a2dfb5cff562c40a3a35dd07757c54936bb99f1a646af413b988c9f61f644cb1
+[2025-10-17 16:45:01] [SessionManager] [INFO] ✅ Sesión recuperada: a2dfb5cff562c40a3a35dd07757c54936bb99f1a646af413b988c9f61f644cb1
+[2025-10-17 16:45:01] [SessionManager] [INFO] ✅ Sesión recuperada: a2dfb5cff562c40a3a35dd07757c54936bb99f1a646af413b988c9f61f644cb1
+[2025-10-17 16:45:02] [SessionManager] [INFO] ✅ Sesión recuperada: a2dfb5cff562c40a3a35dd07757c54936bb99f1a646af413b988c9f61f644cb1
+[2025-10-17 16:45:06] [SessionManager] [INFO] ✅ Sesión recuperada: a2dfb5cff562c40a3a35dd07757c54936bb99f1a646af413b988c9f61f644cb1
+[2025-10-17 16:49:02] [SessionManager] [INFO] ✅ Sesión recuperada: a2dfb5cff562c40a3a35dd07757c54936bb99f1a646af413b988c9f61f644cb1
+[2025-10-17 17:10:45] [SessionManager] [INFO] ✅ Sesión recuperada: a2dfb5cff562c40a3a35dd07757c54936bb99f1a646af413b988c9f61f644cb1
+[2025-10-17 17:12:16] [SessionManager] [INFO] ✅ Sesión recuperada: a2dfb5cff562c40a3a35dd07757c54936bb99f1a646af413b988c9f61f644cb1
+[2025-10-17 17:12:20] [SessionManager] [ERROR] Error guardando contexto: Error en base de datos: SQLSTATE[23000]: Integrity constraint violation: 1452 Cannot add or update a child row: a foreign key constraint fails (`symcarpe_chatbot`.`chatbot_user_context`, CONSTRAINT `chatbot_user_context_ibfk_2` FOREIGN KEY (`conversation_id`) REFERENCES `chatbot_conversations` (`conversation_id`) ON DELETE CASCADE ON UPDATE CASCADE)
+[2025-10-17 17:13:10] [SessionManager] [INFO] ✅ Sesión recuperada: a2dfb5cff562c40a3a35dd07757c54936bb99f1a646af413b988c9f61f644cb1
+[2025-10-17 17:13:39] [SessionManager] [INFO] ✅ Sesión recuperada: a2dfb5cff562c40a3a35dd07757c54936bb99f1a646af413b988c9f61f644cb1
+[2025-10-17 17:14:08] [SessionManager] [INFO] ✅ Sesión recuperada: a2dfb5cff562c40a3a35dd07757c54936bb99f1a646af413b988c9f61f644cb1
+[2025-10-17 18:58:54] [SessionManager] [INFO] 🆕 Nueva sesión creada: b39dc80baf8e9b8ba7fcff940b78a7c0ba17d5b24a44528226ba2009a49cfb48
+[2025-10-17 18:58:54] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f291eec38572.86232883_ed8439d5c23e7406
+[2025-10-17 18:58:54] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f291eec38572.86232883_ed8439d5c23e7406
+[2025-10-17 18:58:59] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f291eec38572.86232883_ed8439d5c23e7406
+[2025-10-17 18:59:20] [SessionManager] [INFO] ✅ Sesión recuperada: b39dc80baf8e9b8ba7fcff940b78a7c0ba17d5b24a44528226ba2009a49cfb48
+[2025-10-17 18:59:20] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29208951de2.56478139_c0384dcf7c412f62
+[2025-10-17 18:59:20] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29208951de2.56478139_c0384dcf7c412f62
+[2025-10-17 18:59:25] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29208951de2.56478139_c0384dcf7c412f62
+[2025-10-17 18:59:53] [SessionManager] [INFO] ✅ Sesión recuperada: b39dc80baf8e9b8ba7fcff940b78a7c0ba17d5b24a44528226ba2009a49cfb48
+[2025-10-17 18:59:53] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f292297ab298.03587533_a30189989294814b
+[2025-10-17 18:59:53] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f292297ab298.03587533_a30189989294814b
+[2025-10-17 18:59:56] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f292297ab298.03587533_a30189989294814b
+[2025-10-17 19:00:32] [SessionManager] [INFO] ✅ Sesión recuperada: b39dc80baf8e9b8ba7fcff940b78a7c0ba17d5b24a44528226ba2009a49cfb48
+[2025-10-17 19:00:32] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f292504ea415.76494683_5387684e8e662613
+[2025-10-17 19:00:32] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f292504ea415.76494683_5387684e8e662613
+[2025-10-17 19:00:36] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f292504ea415.76494683_5387684e8e662613
+[2025-10-17 19:10:06] [SessionManager] [INFO] ✅ Sesión recuperada: b39dc80baf8e9b8ba7fcff940b78a7c0ba17d5b24a44528226ba2009a49cfb48
+[2025-10-17 19:10:06] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f2948e0145d5.74494529_6c07707292e6f44b
+[2025-10-17 19:10:06] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f2948e0145d5.74494529_6c07707292e6f44b
+[2025-10-17 19:10:10] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f2948e0145d5.74494529_6c07707292e6f44b
+[2025-10-17 19:52:24] [SessionManager] [INFO] 🆕 Nueva sesión creada: e79f8c5099fb71a270bdd5863e43e9016ec9fd4856c9fe68191a5c73d3219d3a
+[2025-10-17 19:52:24] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29e78c6abd1.58697448_8bbc3fb6b38badf4
+[2025-10-17 19:52:24] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29e78c6abd1.58697448_8bbc3fb6b38badf4
+[2025-10-17 19:52:26] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29e78c6abd1.58697448_8bbc3fb6b38badf4
+[2025-10-17 19:52:27] [SessionManager] [INFO] 🆕 Nueva sesión creada: e9c8b92e181e43f7d3f5b1ab6fbe0d368a5ce5361ac75720b91db507b503ecb3
+[2025-10-17 19:52:27] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29e7b358d81.83132121_cd78fbd013221063
+[2025-10-17 19:52:27] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29e7b358d81.83132121_cd78fbd013221063
+[2025-10-17 19:52:28] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29e7b358d81.83132121_cd78fbd013221063
+[2025-10-17 19:52:30] [SessionManager] [INFO] 🆕 Nueva sesión creada: 9b92283ea6f520f141aaf954e9d8f228ae25ac802902d8aac098a991d17d858b
+[2025-10-17 19:52:30] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29e7ec5f828.08139544_82ebc1ee2b7ace84
+[2025-10-17 19:52:30] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29e7ec5f828.08139544_82ebc1ee2b7ace84
+[2025-10-17 19:52:35] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29e7ec5f828.08139544_82ebc1ee2b7ace84
+[2025-10-17 19:52:35] [SessionManager] [INFO] 🆕 Nueva sesión creada: 39228957d0d6ff62f593a8eacfa3b1aa9ac58b265ea5959ab1d11edd85052834
+[2025-10-17 19:52:35] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29e83253413.08733786_eb884d716f12edd0
+[2025-10-17 19:52:35] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29e83253413.08733786_eb884d716f12edd0
+[2025-10-17 19:52:38] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29e83253413.08733786_eb884d716f12edd0
+[2025-10-17 19:52:38] [SessionManager] [INFO] 🆕 Nueva sesión creada: 1ad9f78be311af8d391b467cda326ded27dc71b216f10cf41af136d050db9b8a
+[2025-10-17 19:52:38] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29e869e6c82.91180304_174636e1db67d70e
+[2025-10-17 19:52:38] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29e869e6c82.91180304_174636e1db67d70e
+[2025-10-17 19:52:41] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29e869e6c82.91180304_174636e1db67d70e
+[2025-10-17 19:52:41] [SessionManager] [INFO] 🆕 Nueva sesión creada: d580e6563dc9a812542462fb80f696b528446ec7bd09c7347bb5e91e11a05ddb
+[2025-10-17 19:52:41] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29e89ef7dc4.41661558_3cb3c1923a1e28aa
+[2025-10-17 19:52:41] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29e89ef7dc4.41661558_3cb3c1923a1e28aa
+[2025-10-17 19:52:46] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29e89ef7dc4.41661558_3cb3c1923a1e28aa
+[2025-10-17 19:52:46] [SessionManager] [INFO] 🆕 Nueva sesión creada: bb6b2401d2de727eb4d6ea87b1a6ad8bbfbb69e363e068915ec655646d4ba1bd
+[2025-10-17 19:52:46] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29e8e3d4156.63042167_ac4a288ac62213f7
+[2025-10-17 19:52:46] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29e8e3d4156.63042167_ac4a288ac62213f7
+[2025-10-17 19:52:47] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29e8e3d4156.63042167_ac4a288ac62213f7
+[2025-10-17 19:55:26] [SessionManager] [INFO] 🆕 Nueva sesión creada: 87b754d1215f20a001db82fb735b365df84fb5909e91594256b435b375bd5fbe
+[2025-10-17 19:55:26] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29f2e24fb71.68033997_6c963235d797ea54
+[2025-10-17 19:55:26] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f2e24fb71.68033997_6c963235d797ea54
+[2025-10-17 19:55:30] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f2e24fb71.68033997_6c963235d797ea54
+[2025-10-17 19:55:30] [SessionManager] [INFO] 🆕 Nueva sesión creada: e8ddb1cc2072fe4aa20e9968491fc4a5a5793debecdcb1f2e35546ffb73003f0
+[2025-10-17 19:55:30] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29f32ccf263.19870069_5faff1c3cf40a1ab
+[2025-10-17 19:55:30] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f32ccf263.19870069_5faff1c3cf40a1ab
+[2025-10-17 19:55:33] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f32ccf263.19870069_5faff1c3cf40a1ab
+[2025-10-17 19:55:33] [SessionManager] [INFO] 🆕 Nueva sesión creada: 14093d0fb35dfad9d2d44398b9adcca72a7a77f30e166419a46f7c8c4e6219c8
+[2025-10-17 19:55:33] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29f35dd0eb0.82481336_9e99e7e5a6eeacaf
+[2025-10-17 19:55:33] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f35dd0eb0.82481336_9e99e7e5a6eeacaf
+[2025-10-17 19:55:37] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f35dd0eb0.82481336_9e99e7e5a6eeacaf
+[2025-10-17 19:55:37] [SessionManager] [INFO] 🆕 Nueva sesión creada: e13013835d1d85a84bdae18123561636d6cc4b9ae20d9f949eca59aa0a97ad88
+[2025-10-17 19:55:37] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29f392511e3.09455491_f60777943c1f48a3
+[2025-10-17 19:55:37] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f392511e3.09455491_f60777943c1f48a3
+[2025-10-17 19:55:40] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f392511e3.09455491_f60777943c1f48a3
+[2025-10-17 19:55:40] [SessionManager] [INFO] 🆕 Nueva sesión creada: d47ab0af39d6fc5c303d0529785df6db57822692325afc772b0f58f90df76737
+[2025-10-17 19:55:40] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29f3c5056b3.91034081_b08a81bd3653268b
+[2025-10-17 19:55:40] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f3c5056b3.91034081_b08a81bd3653268b
+[2025-10-17 19:55:43] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f3c5056b3.91034081_b08a81bd3653268b
+[2025-10-17 19:56:00] [SessionManager] [INFO] 🆕 Nueva sesión creada: ca5a6fd4872f52f246b6187768f178563247e60f2217172929934dc18d790e21
+[2025-10-17 19:56:00] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29f5060c2b3.18385579_f62c351bc4a75d50
+[2025-10-17 19:56:00] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f5060c2b3.18385579_f62c351bc4a75d50
+[2025-10-17 19:56:01] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f5060c2b3.18385579_f62c351bc4a75d50
+[2025-10-17 19:56:01] [SessionManager] [INFO] 🆕 Nueva sesión creada: e98145cc6bf0cf9903ae99f7379b49e5e0f2ee0c7380db6b0faae0cf22cc8de7
+[2025-10-17 19:56:01] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29f51a59727.43889527_73df84200a6505a3
+[2025-10-17 19:56:01] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f51a59727.43889527_73df84200a6505a3
+[2025-10-17 19:56:04] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f51a59727.43889527_73df84200a6505a3
+[2025-10-17 19:56:05] [SessionManager] [INFO] 🆕 Nueva sesión creada: 6b210a8e3ee40858fcd116bd4dc4ed00f8541c4a3d9d42c4c1fd530134f98ac1
+[2025-10-17 19:56:05] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29f550f09c3.49287925_31efdb3b9d51b9ce
+[2025-10-17 19:56:05] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f550f09c3.49287925_31efdb3b9d51b9ce
+[2025-10-17 19:56:08] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f550f09c3.49287925_31efdb3b9d51b9ce
+[2025-10-17 19:56:08] [SessionManager] [INFO] 🆕 Nueva sesión creada: c8045240028d181d589cbd6567b5d2642d54f543ee566db40063a3fcb3b3fbfe
+[2025-10-17 19:56:08] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29f58a047b8.90082141_b219476f2e4f7714
+[2025-10-17 19:56:08] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f58a047b8.90082141_b219476f2e4f7714
+[2025-10-17 19:56:11] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f58a047b8.90082141_b219476f2e4f7714
+[2025-10-17 19:56:11] [SessionManager] [INFO] 🆕 Nueva sesión creada: 00d0642e606a0e2b61d90bb9faffbcee76f98b432f5433656eb50cf5b4d45a70
+[2025-10-17 19:56:11] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29f5bcfb4c1.90205867_6c38962dc12f3027
+[2025-10-17 19:56:11] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f5bcfb4c1.90205867_6c38962dc12f3027
+[2025-10-17 19:56:14] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f5bcfb4c1.90205867_6c38962dc12f3027
+[2025-10-17 19:56:14] [SessionManager] [INFO] 🆕 Nueva sesión creada: 1bfb691fc2b1600afd95c02afb27f3384427adb7380650679a8265a3c1386d66
+[2025-10-17 19:56:14] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29f5e2b4be2.64977880_531dee4fe42b70ef
+[2025-10-17 19:56:14] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f5e2b4be2.64977880_531dee4fe42b70ef
+[2025-10-17 19:56:20] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f5e2b4be2.64977880_531dee4fe42b70ef
+[2025-10-17 19:56:20] [SessionManager] [INFO] 🆕 Nueva sesión creada: c534649341e71eea5cfedac2ca849f778ab69d9975f740ddb83198d1cca497b7
+[2025-10-17 19:56:20] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29f64a66e04.43669174_adeefa2bc05c07f5
+[2025-10-17 19:56:20] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f64a66e04.43669174_adeefa2bc05c07f5
+[2025-10-17 19:56:22] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f64a66e04.43669174_adeefa2bc05c07f5
+[2025-10-17 19:56:23] [SessionManager] [INFO] 🆕 Nueva sesión creada: a186f9542073d825649eb94d232c9ec781b322ea01e4c2f43dd5923bf75e4703
+[2025-10-17 19:56:23] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29f6706df68.97104611_628ae3ef1266bd2e
+[2025-10-17 19:56:23] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f6706df68.97104611_628ae3ef1266bd2e
+[2025-10-17 19:56:23] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f6706df68.97104611_628ae3ef1266bd2e
+[2025-10-17 19:56:23] [SessionManager] [INFO] 🆕 Nueva sesión creada: 32d3b15314bf1399bfab8bbbd4a27659d2f47a0b2a4a6438d62200499595c8c0
+[2025-10-17 19:56:24] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29f680012e2.39266921_cb69132facf55b10
+[2025-10-17 19:56:24] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f680012e2.39266921_cb69132facf55b10
+[2025-10-17 19:56:24] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f680012e2.39266921_cb69132facf55b10
+[2025-10-17 19:56:25] [SessionManager] [INFO] 🆕 Nueva sesión creada: 908604d8e7d9ee506fa2a423b53a764ab8af41986d116ab39dc8c11c8770ba0a
+[2025-10-17 19:56:25] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29f691b8ec4.15679355_a9c5e5e2174eccd1
+[2025-10-17 19:56:25] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f691b8ec4.15679355_a9c5e5e2174eccd1
+[2025-10-17 19:56:27] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f691b8ec4.15679355_a9c5e5e2174eccd1
+[2025-10-17 19:56:27] [SessionManager] [INFO] 🆕 Nueva sesión creada: 466a9cbba69eec7024a6943c289e8e76065271e559a7648c70493c784c5fafd4
+[2025-10-17 19:56:27] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29f6be8e548.54904915_009ab08324614712
+[2025-10-17 19:56:27] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f6be8e548.54904915_009ab08324614712
+[2025-10-17 19:56:29] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f6be8e548.54904915_009ab08324614712
+[2025-10-17 19:56:29] [SessionManager] [INFO] 🆕 Nueva sesión creada: 8dadc2c627502659db25077a863f5cace42c1ca601f75a5b0025593f56d0f580
+[2025-10-17 19:56:29] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29f6d5efe41.22726821_ecc913b698bee4f2
+[2025-10-17 19:56:29] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f6d5efe41.22726821_ecc913b698bee4f2
+[2025-10-17 19:56:31] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f6d5efe41.22726821_ecc913b698bee4f2
+[2025-10-17 19:56:31] [SessionManager] [INFO] 🆕 Nueva sesión creada: e450a1269ae5fd8787f73eaed9e9f686b4ded5ad52e9911eb3ada5b1f11df2cf
+[2025-10-17 19:56:31] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29f6f44a8e3.65079415_f2f804d62aede43f
+[2025-10-17 19:56:31] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f6f44a8e3.65079415_f2f804d62aede43f
+[2025-10-17 19:56:37] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f6f44a8e3.65079415_f2f804d62aede43f
+[2025-10-17 19:56:37] [SessionManager] [INFO] 🆕 Nueva sesión creada: d06ec8087a158f97b6543c8e8d7fcf5811022f1fd36d68144f7e4bd7a54b3b24
+[2025-10-17 19:56:37] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29f7536bbf1.39156871_d9a083c7f99c3c4e
+[2025-10-17 19:56:37] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f7536bbf1.39156871_d9a083c7f99c3c4e
+[2025-10-17 19:56:41] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f7536bbf1.39156871_d9a083c7f99c3c4e
+[2025-10-17 19:56:42] [SessionManager] [INFO] 🆕 Nueva sesión creada: d97754d1962d001a0db1f121fa5230bf5929a335893720b1de92c96e49b06c3f
+[2025-10-17 19:56:42] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29f7a2162c1.73921144_fcb690da80e43eb6
+[2025-10-17 19:56:42] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f7a2162c1.73921144_fcb690da80e43eb6
+[2025-10-17 19:56:48] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f7a2162c1.73921144_fcb690da80e43eb6
+[2025-10-17 19:56:48] [SessionManager] [INFO] 🆕 Nueva sesión creada: dc0cc9b43bda3ee1dbc502463f75232b0e7c2e715df4d499c9a8950512db2328
+[2025-10-17 19:56:48] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29f807b9a63.88952884_025775e6c09af619
+[2025-10-17 19:56:48] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f807b9a63.88952884_025775e6c09af619
+[2025-10-17 19:56:52] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f807b9a63.88952884_025775e6c09af619
+[2025-10-17 19:56:53] [SessionManager] [INFO] 🆕 Nueva sesión creada: 00b86ec5180d50f0b6c511f1ca3e1b7054af8c23c54d7673dca5beac0e1a123a
+[2025-10-17 19:56:53] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29f85237212.55194651_63bfdc2c849741ba
+[2025-10-17 19:56:53] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f85237212.55194651_63bfdc2c849741ba
+[2025-10-17 19:56:54] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f85237212.55194651_63bfdc2c849741ba
+[2025-10-17 19:56:54] [SessionManager] [INFO] 🆕 Nueva sesión creada: 874b85639f7f470d50f259b670fe6f7544a2e6a084a406e219e2aa54190644c2
+[2025-10-17 19:56:54] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29f8651e6d5.06681834_94c43ea0a873ffa2
+[2025-10-17 19:56:54] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f8651e6d5.06681834_94c43ea0a873ffa2
+[2025-10-17 19:56:55] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f8651e6d5.06681834_94c43ea0a873ffa2
+[2025-10-17 19:56:55] [SessionManager] [INFO] 🆕 Nueva sesión creada: f70bd58eb65a748610488a7799e68ecd452f6bc918e3297a435a410e36621964
+[2025-10-17 19:56:55] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29f874d21a2.83393209_4c58a6b6528367c4
+[2025-10-17 19:56:55] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f874d21a2.83393209_4c58a6b6528367c4
+[2025-10-17 19:56:59] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f874d21a2.83393209_4c58a6b6528367c4
+[2025-10-17 19:57:00] [SessionManager] [INFO] 🆕 Nueva sesión creada: 6e06c3c6e75aca1602469ef0d43a8f9013f95e22b6dfe1d739d26b78e2089ece
+[2025-10-17 19:57:00] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29f8c09ed58.91027824_d486197df919380b
+[2025-10-17 19:57:00] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f8c09ed58.91027824_d486197df919380b
+[2025-10-17 19:57:04] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f8c09ed58.91027824_d486197df919380b
+[2025-10-17 19:57:04] [SessionManager] [INFO] 🆕 Nueva sesión creada: e0afcd46d45c7d391faa77f26c14e43ada1e56caa90fe9eb063fcda97421e85c
+[2025-10-17 19:57:04] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29f904021c5.25836563_1d57822efc6b8469
+[2025-10-17 19:57:04] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f904021c5.25836563_1d57822efc6b8469
+[2025-10-17 19:57:05] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f904021c5.25836563_1d57822efc6b8469
+[2025-10-17 19:57:05] [SessionManager] [INFO] 🆕 Nueva sesión creada: 779ea55cc930aa2bb8622257c2887b469999f32f655e6a5437d80113f752ebea
+[2025-10-17 19:57:05] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29f915c45a9.23214491_ba8a78e82c215cdc
+[2025-10-17 19:57:05] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f915c45a9.23214491_ba8a78e82c215cdc
+[2025-10-17 19:57:06] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f915c45a9.23214491_ba8a78e82c215cdc
+[2025-10-17 19:57:06] [SessionManager] [INFO] 🆕 Nueva sesión creada: 01035eafba2ec8c05181792c02880515d16ebcca46b484144f186ac423607b79
+[2025-10-17 19:57:06] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29f92a36571.64107349_f84f25fb7300b726
+[2025-10-17 19:57:06] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f92a36571.64107349_f84f25fb7300b726
+[2025-10-17 19:57:10] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f92a36571.64107349_f84f25fb7300b726
+[2025-10-17 19:57:11] [SessionManager] [INFO] 🆕 Nueva sesión creada: 4a10f3b6ff0be8b2ac6222560f5b7969131fd062dc8188566dd6523b9f5ec2ae
+[2025-10-17 19:57:11] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29f97107f69.94925584_ac22373bc38055e9
+[2025-10-17 19:57:11] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f97107f69.94925584_ac22373bc38055e9
+[2025-10-17 19:57:15] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f97107f69.94925584_ac22373bc38055e9
+[2025-10-17 19:57:15] [SessionManager] [INFO] 🆕 Nueva sesión creada: a59067bf7100ac0ac3429966acd2bf1e5db75d1e6bf0cdfd86a53b597efb12ae
+[2025-10-17 19:57:15] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29f9b48d7a5.39674126_0d96a6d991295b5a
+[2025-10-17 19:57:15] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f9b48d7a5.39674126_0d96a6d991295b5a
+[2025-10-17 19:57:19] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f9b48d7a5.39674126_0d96a6d991295b5a
+[2025-10-17 19:57:19] [SessionManager] [INFO] 🆕 Nueva sesión creada: 99a18d43b1fa149e64169175be5a496a90bba72e9ed8da6fdd0ba64610479b8a
+[2025-10-17 19:57:19] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29f9f709ac3.67007141_1aedef60737c343e
+[2025-10-17 19:57:19] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f9f709ac3.67007141_1aedef60737c343e
+[2025-10-17 19:57:23] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29f9f709ac3.67007141_1aedef60737c343e
+[2025-10-17 19:57:23] [SessionManager] [INFO] 🆕 Nueva sesión creada: feefa311be4bfcabc5a63f4e393059fac47357efa77919842a840b7fad1cce01
+[2025-10-17 19:57:23] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29fa39e5942.74426968_de2458c9c63bd104
+[2025-10-17 19:57:23] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29fa39e5942.74426968_de2458c9c63bd104
+[2025-10-17 19:57:27] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29fa39e5942.74426968_de2458c9c63bd104
+[2025-10-17 19:57:27] [SessionManager] [INFO] 🆕 Nueva sesión creada: efdd5a3758579673fd8884289c1d16073ed4c8414800aa14513fa2fa0b6963e4
+[2025-10-17 19:57:27] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29fa79ad8c2.48046495_693b9f9c56d80bb8
+[2025-10-17 19:57:27] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29fa79ad8c2.48046495_693b9f9c56d80bb8
+[2025-10-17 19:57:30] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29fa79ad8c2.48046495_693b9f9c56d80bb8
+[2025-10-17 19:57:31] [SessionManager] [INFO] 🆕 Nueva sesión creada: e2b8ea76173d7de6ccf9d9bd1de193b1184f291d858ad0a2f92ac2f70442de7b
+[2025-10-17 19:57:31] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29fab01bb39.01309640_75daf185680d565b
+[2025-10-17 19:57:31] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29fab01bb39.01309640_75daf185680d565b
+[2025-10-17 19:57:35] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29fab01bb39.01309640_75daf185680d565b
+[2025-10-17 19:57:35] [SessionManager] [INFO] 🆕 Nueva sesión creada: 567dc9c4a086fd6f390472636f88183f2d2e29bfa083bd48a9b9f276254baa6d
+[2025-10-17 19:57:35] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f29faf736136.80888666_f791456ab119e4e0
+[2025-10-17 19:57:35] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29faf736136.80888666_f791456ab119e4e0
+[2025-10-17 19:57:38] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f29faf736136.80888666_f791456ab119e4e0
+[2025-10-18 22:33:58] [SessionManager] [INFO] 🆕 Nueva sesión creada: 9c50814ecf531f506868c76202bf33b1bfead840c1113cb8184627fd3a8b6bf6
+[2025-10-18 22:33:58] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f415d6ed20b7.40865074_e52583bf1cd0e9b8
+[2025-10-18 22:33:58] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f415d6ed20b7.40865074_e52583bf1cd0e9b8
+[2025-10-18 22:34:01] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f415d6ed20b7.40865074_e52583bf1cd0e9b8
+[2025-10-18 22:34:17] [SessionManager] [INFO] ✅ Sesión recuperada: 9c50814ecf531f506868c76202bf33b1bfead840c1113cb8184627fd3a8b6bf6
+[2025-10-18 22:34:17] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_68f415e9b59f78.50392126_8d76ba947a6ad26f
+[2025-10-18 22:34:17] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f415e9b59f78.50392126_8d76ba947a6ad26f
+[2025-10-18 22:34:20] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_68f415e9b59f78.50392126_8d76ba947a6ad26f
+[2025-10-30 15:14:49] [SessionManager] [INFO] 🆕 Nueva sesión creada: b8872efb6717574dab0722764d90272713ad5eef0c537f4194fb617d34ebd5e2
+[2025-10-30 15:14:49] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_690380e9d52928.57902706_433922ab8b8cf6f9
+[2025-10-30 15:14:49] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_690380e9d52928.57902706_433922ab8b8cf6f9
+[2025-10-30 15:15:08] [SessionManager] [INFO] ✅ Sesión recuperada: b8872efb6717574dab0722764d90272713ad5eef0c537f4194fb617d34ebd5e2
+[2025-10-30 15:15:08] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_690380fcbc55d8.03732849_a51af7e1a609963d
+[2025-10-30 15:15:08] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_690380fcbc55d8.03732849_a51af7e1a609963d
+[2025-11-11 12:44:58] [SessionManager] [INFO] 🆕 Nueva sesión creada: 9bc4a31b5815c1dab36956749c5043995b30a8fe6f8bf50b16af4aeff67fdd46
+[2025-11-11 12:44:58] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_69132fcac9e360.25301602_9e2a88d8759d7c52
+[2025-11-11 12:44:58] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_69132fcac9e360.25301602_9e2a88d8759d7c52
+[2025-11-11 12:45:03] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_69132fcac9e360.25301602_9e2a88d8759d7c52
+[2025-11-11 12:55:41] [SessionManager] [INFO] ✅ Sesión recuperada: 9bc4a31b5815c1dab36956749c5043995b30a8fe6f8bf50b16af4aeff67fdd46
+[2025-11-11 12:55:41] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_6913324d1a1fe5.86010971_84e9f82c410f7b3e
+[2025-11-11 12:55:41] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_6913324d1a1fe5.86010971_84e9f82c410f7b3e
+[2025-11-11 12:55:45] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_6913324d1a1fe5.86010971_84e9f82c410f7b3e
+[2025-11-19 21:12:26] [SessionManager] [INFO] 🆕 Nueva sesión creada: c8d7d70ec2877624d57561f5e6be05cd61a430081d2a189db2f08ecd070e4d88
+[2025-11-19 21:12:26] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_691e32bacbbcf0.94647725_0ae3f6e67ecddefa
+[2025-11-19 21:12:26] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_691e32bacbbcf0.94647725_0ae3f6e67ecddefa
+[2025-11-25 22:51:54] [SessionManager] [INFO] 🆕 Nueva sesión creada: 6780a28eb5cacafbff15760282e7eea0e4553e453db172f7dae458a7f2a43661
+[2025-11-25 22:51:54] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_6926330aa09964.93432492_17e6a71ce9cd0c52
+[2025-11-25 22:51:54] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_6926330aa09964.93432492_17e6a71ce9cd0c52
+[2025-11-25 22:52:00] [SessionManager] [INFO] ✅ Sesión recuperada: 6780a28eb5cacafbff15760282e7eea0e4553e453db172f7dae458a7f2a43661
+[2025-11-25 22:52:00] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_6926331099eb83.85438082_9063b2fd6b9482b4
+[2025-11-25 22:52:00] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_6926331099eb83.85438082_9063b2fd6b9482b4
+[2025-11-25 22:52:06] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_6926331099eb83.85438082_9063b2fd6b9482b4
+[2025-11-26 03:27:44] [SessionManager] [INFO] 🆕 Nueva sesión creada: f0e486b6e09178ee521ae0f34b53d9540417ffc0291dd5740113a1baee2147c5
+[2025-11-26 03:27:44] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_692673b0663d10.47370229_df8b7a88c4490d98
+[2025-11-26 03:27:44] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_692673b0663d10.47370229_df8b7a88c4490d98
+[2025-11-26 03:27:47] [SessionManager] [INFO] ✅ Sesión recuperada: f0e486b6e09178ee521ae0f34b53d9540417ffc0291dd5740113a1baee2147c5
+[2025-11-26 03:27:47] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_692673b3e30475.33885166_99a49f413c2b988f
+[2025-11-26 03:27:47] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_692673b3e30475.33885166_99a49f413c2b988f
+[2025-11-26 03:27:51] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_692673b3e30475.33885166_99a49f413c2b988f
+[2025-11-26 15:14:05] [SessionManager] [INFO] 🆕 Nueva sesión creada: a46aa4d77eba37c068f11de258e8e9b471cebb93cc6294a6dc8fc4682fda48a8
+[2025-11-26 15:14:05] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_6927193d177556.21908648_4b7250955485c005
+[2025-11-26 15:14:05] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_6927193d177556.21908648_4b7250955485c005
+[2025-11-26 15:14:11] [SessionManager] [INFO] ✅ Sesión recuperada: a46aa4d77eba37c068f11de258e8e9b471cebb93cc6294a6dc8fc4682fda48a8
+[2025-11-26 15:14:11] [SessionManager] [INFO] 💬 Nueva conversación creada: conv_69271943eb5033.55555725_3aa3d4d1b3933523
+[2025-11-26 15:14:11] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_69271943eb5033.55555725_3aa3d4d1b3933523
+[2025-11-26 15:14:16] [SessionManager] [DEBUG] 💾 Contexto guardado para conversación: conv_69271943eb5033.55555725_3aa3d4d1b3933523

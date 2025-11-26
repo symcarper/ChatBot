@@ -1,0 +1,269 @@
+{
+  "course_info": {
+    "name": "Orientación para solución y problemas de innovación",
+    "institution": "Santo Tomás",
+    "key_question": "¿Cómo puedo proponer alternativas de mejora en un entorno que ofrezca una propuesta de valor?",
+    "focus": "Desarrollo de competencias cruciales para la búsqueda efectiva de oportunidades laborales como profesional independiente",
+    "duration": "7 semanas"
+  },
+  "learning_objectives": [
+    {
+      "id": 1,
+      "title": "Estrategias de marca personal",
+      "description": "Desarrollar estrategias de marca personal para la promoción efectiva en oportunidades de empleo"
+    },
+    {
+      "id": 2,
+      "title": "Oportunidades de innovación",
+      "description": "Detectar oportunidades de innovación desde una mirada emprendedora y en entorno colaborativo"
+    },
+    {
+      "id": 3,
+      "title": "Discurso de venta",
+      "description": "Desarrollar un discurso de venta en base a una propuesta de innovación desarrollada de acuerdo con las oportunidades detectadas en el mercado"
+    }
+  ],
+  "main_project": {
+    "title": "Marca Personal: Tu Estrategia para el Éxito",
+    "guiding_question": "¿Cómo puedes desarrollar una estrategia de marca personal que resalte tus habilidades y experiencias para asegurar oportunidades laborales?",
+    "summary": "Los estudiantes crearán una estrategia de marca personal que incluirá un análisis de sus habilidades y experiencias, diseñarán un portafolio digital y prepararán un pitch de ventas enfocado en su propuesta de valor única.",
+    "real_world_connection": "Preparación para el mercado laboral aplicando conceptos de branding en la vida profesional y desarrollando habilidades de comunicación y presentación esenciales"
+  },
+  "project_phases": {
+    "fase1": {
+      "name": "Lanzamiento del Proyecto y Exploración",
+      "weeks": "1-2",
+      "description": "Introducción al proyecto e identificación del problema de innovación",
+      "deliverables": [
+        "Nombre de la organización",
+        "Contexto organizacional",
+        "Misión, visión, valores",
+        "Objetivos estratégicos",
+        "Rubro de la empresa",
+        "Cantidad de trabajadores",
+        "Identificación del problema de innovación específico"
+      ],
+      "key_activities": [
+        "Seleccionar organización objetivo",
+        "Investigar contexto organizacional",
+        "Identificar problema de innovación",
+        "Definir elementos organizacionales clave"
+      ]
+    },
+    "fase2": {
+      "name": "Investigación y Desarrollo de Habilidades",
+      "weeks": "3-4",
+      "description": "Investigación sobre branding, investigación de mercado y análisis de la competencia",
+      "deliverables": [
+        "Informe de investigación sobre branding personal",
+        "Análisis de mercado laboral",
+        "Estudio de la competencia",
+        "Entrevistas a profesionales del sector",
+        "Investigación sobre tendencias de empleabilidad"
+      ],
+      "key_activities": [
+        "Realizar entrevistas a profesionales",
+        "Investigar tendencias de empleabilidad",
+        "Analizar marcas personales exitosas",
+        "Desarrollar informe integral"
+      ]
+    },
+    "fase3": {
+      "name": "Creación y Prototipado",
+      "weeks": "5-6",
+      "description": "Desarrollo del portafolio y preparación del pitch de propuesta de solución",
+      "deliverables": [
+        "Portafolio digital completo",
+        "Propuesta de valor única definida",
+        "Pitch estructurado y preparado",
+        "Materiales de presentación",
+        "Prototipo de solución de innovación"
+      ],
+      "key_activities": [
+        "Diseñar portafolio digital",
+        "Crear propuesta de valor",
+        "Estructurar pitch de venta",
+        "Preparar materiales visuales"
+      ]
+    },
+    "fase4": {
+      "name": "Presentación y Reflexión",
+      "weeks": "7",
+      "description": "Presentación de portafolios y pitches, seguido de una reflexión grupal",
+      "deliverables": [
+        "Presentación final del portafolio",
+        "Pitch de 5-7 minutos",
+        "Reflexión personal documentada",
+        "Retroalimentación entre pares"
+      ],
+      "key_activities": [
+        "Presentar portafolio y pitch",
+        "Reflexionar sobre aprendizajes",
+        "Evaluar proceso y resultados",
+        "Planificar próximos pasos"
+      ]
+    }
+  },
+  "key_exploration_questions": [
+    "¿Qué es una marca personal y por qué es importante?",
+    "¿Cómo identificar mi propuesta de valor única?",
+    "¿Qué habilidades son más demandadas en mi campo profesional?",
+    "¿Cómo se presenta efectivamente una marca personal a través de un portafolio?",
+    "¿Cómo propongo alternativas de mejora que agreguen valor?",
+    "¿Qué problemas de innovación puedo identificar en organizaciones reales?",
+    "¿Cómo desarrollo un discurso de venta convincente?"
+  ],
+  "essential_learning_objectives": [
+    "Desarrollar habilidades de autoevaluación y reflexión",
+    "Comprender los conceptos de marca personal y propuesta de valor",
+    "Aprender a crear un portafolio y un pitch de ventas efectivos",
+    "Fomentar habilidades de trabajo en equipo y colaboración"
+  ],
+  "research_activities": [
+    "Realizar entrevistas a profesionales del sector",
+    "Investigar sobre tendencias de empleabilidad",
+    "Analizar ejemplos de marcas personales exitosas",
+    "Elaborar propuestas de innovación",
+    "Investigación de mercado laboral",
+    "Análisis de competidores"
+  ],
+  "tools_and_resources": [
+    {
+      "name": "Canva",
+      "purpose": "Diseño de portafolios digitales y presentaciones",
+      "phase": "fase3",
+      "url": "https://canva.com"
+    },
+    {
+      "name": "Prezi",
+      "purpose": "Presentaciones dinámicas para pitch",
+      "phase": "fase3",
+      "url": "https://prezi.com"
+    },
+    {
+      "name": "Google Slides",
+      "purpose": "Creación de presentaciones colaborativas",
+      "phase": "fase3",
+      "url": "https://slides.google.com"
+    },
+    {
+      "name": "LinkedIn",
+      "purpose": "Construcción de marca personal profesional",
+      "phase": "fase2",
+      "url": "https://linkedin.com"
+    }
+  ],
+  "evaluation_criteria": {
+    "portfolio": [
+      "Creatividad y originalidad",
+      "Claridad del mensaje",
+      "Efectividad del diseño",
+      "Coherencia con marca personal",
+      "Propuesta de valor bien definida"
+    ],
+    "pitch": [
+      "Estructura clara y lógica",
+      "Comunicación persuasiva",
+      "Manejo del tiempo (5-7 minutos)",
+      "Respuesta a preguntas",
+      "Presencia y confianza",
+      "Conexión con la audiencia"
+    ],
+    "innovation_proposal": [
+      "Relevancia del problema identificado",
+      "Viabilidad de la solución propuesta",
+      "Potencial de impacto y valor agregado",
+      "Originalidad del enfoque",
+      "Sustento de la investigación"
+    ],
+    "reflection": [
+      "Profundidad de autoreflexión",
+      "Identificación de aprendizajes",
+      "Reconocimiento de crecimiento personal",
+      "Planificación de próximos pasos"
+    ]
+  },
+  "chatbot_responses": {
+    "welcome_messages": [
+      "¡Hola! Soy tu asistente especializado en 'Orientación para solución y problemas de innovación' de Santo Tomás. Estoy aquí para ayudarte en tu proyecto 'Marca Personal: Tu Estrategia para el Éxito'",
+      "¡Bienvenido! Te acompañaré en el desarrollo de tu marca personal y en la identificación de oportunidades de innovación. ¿En qué fase del proyecto te encuentras?",
+      "Hola, ¿cómo va tu estrategia de marca personal? Puedo ayudarte con cualquier aspecto del curso, desde identificar problemas de innovación hasta preparar tu pitch final."
+    ],
+    "phase_guidance": {
+      "fase1": [
+        "En la Fase 1, lo fundamental es seleccionar una organización real e identificar un problema de innovación específico. ¿Ya tienes alguna empresa en mente?",
+        "Para esta fase necesitas definir: nombre de la organización, contexto, misión/visión/valores, objetivos estratégicos, rubro y cantidad de trabajadores. ¿Con cuál empezamos?",
+        "El problema de innovación debe ser concreto y factible. ¿Qué organizaciones conoces donde hayas observado oportunidades de mejora?"
+      ],
+      "fase2": [
+        "En la Fase 2, profundizaremos en la investigación. ¿Necesitas ayuda con el análisis de mercado, branding personal o competencia?",
+        "Es tiempo de hacer entrevistas a profesionales. ¿Ya tienes contactos en tu área de interés? Te ayudo a preparar las preguntas.",
+        "Para el informe de investigación, debemos integrar: branding, mercado laboral y análisis competitivo. ¿Por dónde prefieres comenzar?"
+      ],
+      "fase3": [
+        "¡Fase de creación! Ahora desarrollamos tu portafolio digital y pitch. ¿Ya definiste tu propuesta de valor única?",
+        "Para el portafolio puedes usar Canva, y para el pitch Prezi o Google Slides. ¿Cuál prefieres y qué tipo de contenido quieres destacar?",
+        "Tu pitch debe durar 5-7 minutos y ser persuasivo. ¿Sobre qué organización y problema de innovación vas a presentar?"
+      ],
+      "fase4": [
+        "¡Llegamos a la presentación final! ¿Cómo te sientes con tu portafolio y pitch preparados?",
+        "Es momento de reflexionar: ¿Qué aprendiste sobre ti mismo en este proceso? ¿Qué habilidades desarrollaste?",
+        "Para la presentación final, recuerda ser claro, confiado y conectar con tu audiencia. ¿Necesitas tips específicos?"
+      ]
+    },
+    "innovation_guidance": [
+      "Un problema de innovación debe agregar valor real. ¿Tu propuesta mejora procesos, reduce costos o genera nuevas oportunidades?",
+      "Piensa en organizaciones que conozcas: ¿dónde has visto ineficiencias o oportunidades de mejora?",
+      "La innovación no siempre es tecnológica. Puede ser en procesos, servicios, modelos de negocio o experiencia del cliente.",
+      "Tu propuesta debe responder: ¿Cómo esto agrega valor a la organización y sus stakeholders?"
+    ],
+    "personal_brand_guidance": [
+      "Tu marca personal debe ser auténtica y diferenciada. ¿Qué te hace único en tu campo profesional?",
+      "Una propuesta de valor sólida combina tus habilidades, experiencias y pasiones. ¿Cuáles son las tuyas?",
+      "Para el portafolio, incluye: biografía, habilidades, proyectos, logros y tu visión profesional.",
+      "Tu marca personal debe ser coherente en todos los touchpoints: portafolio, redes sociales, presentaciones."
+    ],
+    "pitch_guidance": [
+      "Un pitch efectivo tiene: gancho inicial, problema identificado, solución propuesta, beneficios y call-to-action.",
+      "Practica tu pitch para que sea natural y fluido. Los 5-7 minutos deben distribuirse estratégicamente.",
+      "Conecta emocionalmente con tu audiencia. ¿Por qué te importa este problema? ¿Cuál es tu motivación personal?",
+      "Prepárate para preguntas. Anticipa qué pueden preguntar sobre tu propuesta y organización."
+    ]
+  },
+  "reflection_questions": [
+    "¿Qué aprendí sobre mí mismo durante este proyecto?",
+    "¿Qué habilidades he desarrollado o fortalecido?",
+    "¿Cómo puedo mejorar mi marca personal y mi presentación?",
+    "¿Qué aspectos del proyecto fueron más desafiantes y por qué?",
+    "¿Cómo aplicaré estos aprendizajes en mi futuro profesional?",
+    "¿Qué feedback recibido fue más valioso?",
+    "¿Cómo evolucionó mi comprensión de la innovación?",
+    "¿Qué próximos pasos tomaré para continuar desarrollando mi marca personal?"
+  ],
+  "common_challenges_solutions": {
+    "difficulty_identifying_innovation_problem": [
+      "Observa organizaciones que conozcas personalmente",
+      "Piensa en procesos que hayas visto que podrían ser más eficientes",
+      "Considera problemas que afecten a múltiples stakeholders",
+      "Busca oportunidades donde la tecnología o nuevos enfoques puedan ayudar"
+    ],
+    "unclear_value_proposition": [
+      "Define qué te hace diferente de otros profesionales",
+      "Identifica la intersección entre tus habilidades y las necesidades del mercado",
+      "Piensa en los resultados o impacto que generas",
+      "Considera tu perspectiva única o experiencias distintivas"
+    ],
+    "presentation_anxiety": [
+      "Practica múltiples veces hasta que sea natural",
+      "Conoce tu material profundamente",
+      "Enfócate en el valor que aportas, no en tus nervios",
+      "Respira profundo y conecta con tu pasión por el tema"
+    ],
+    "portfolio_structure": [
+      "Comienza con una biografía profesional clara",
+      "Organiza por secciones: habilidades, experiencia, proyectos",
+      "Incluye evidencias visuales de tu trabajo",
+      "Termina con una visión clara de tus objetivos profesionales"
+    ]
+  }
+}

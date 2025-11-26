@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin - SYMBOT Enterprise</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #065f46 0%, #10b981 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: white;
+            font-size: 32px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .subtitle {
+            color: rgba(255,255,255,0.9);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .stat-value {
+            font-size: 42px;
+            font-weight: 800;
+            color: #065f46;
+            margin-bottom: 5px;
+        }
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .stat-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th {
+            background: #f0fdf4;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #065f46;
+            border-bottom: 2px solid #10b981;
+        }
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 14px;
+        }
+        tr:hover {
+            background: #f9f9f9;
+        }
+        .status-active {
+            background: #10b981;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .status-inactive {
+            background: #ef4444;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .btn {
+            background: linear-gradient(135deg, #065f46, #10b981);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: transform 0.2s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+        .refresh-bar {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #10b981;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .error-message {
+            background: #fee2e2;
+            color: #dc2626;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #dc2626;
+        }
+        .info-message {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #3b82f6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Panel de Administración SYMBOT</h1>
+        <p class="subtitle">Monitoreo en tiempo real - Sistema Enterprise con Base de Datos</p>
+        
+        <div class="refresh-bar">
+            <div>
+                <span>🔄 Actualización automática cada 10 segundos</span>
+                <span id="lastUpdate" style="margin-left: 15px; color: #666; font-size: 14px;"></span>
+            </div>
+            <button class="btn btn-small" onclick="loadData()">Actualizar Ahora</button>
+        </div>
+        
+        <div id="errorContainer"></div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-value" id="activeSessions">-</div>
+                <div class="stat-label">Sesiones Activas</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">💬</div>
+                <div class="stat-value" id="activeConversations">-</div>
+                <div class="stat-label">Conversaciones Activas</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">📨</div>
+                <div class="stat-value" id="totalMessages">-</div>
+                <div class="stat-label">Mensajes Totales</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">💾</div>
+                <div class="stat-value" id="cacheEntries">-</div>
+                <div class="stat-label">Entradas en Cache</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">💿</div>
+                <div class="stat-value" id="dbSize">-</div>
+                <div class="stat-label">Tamaño DB (MB)</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <div class="stat-value" id="sessionsToday">-</div>
+                <div class="stat-label">Sesiones Hoy</div>
+            </div>
+        </div>
+        
+        <div class="table-container">
+            <h2 style="margin-bottom: 20px; color: #065f46;">📊 Sesiones Activas Recientes</h2>
+            <div id="sessionsTableContainer">
+                <div class="loading"></div> Cargando datos...
+            </div>
+        </div>
+        
+        <div class="table-container">
+            <h2 style="margin-bottom: 20px; color: #065f46;">💬 Conversaciones Activas</h2>
+            <div id="conversationsTableContainer">
+                <div class="loading"></div> Cargando datos...
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Configuración
+        const API_URL = '../src/admin_api.php';
+        let autoRefreshInterval = null;
+        
+        // Iniciar al cargar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+            startAutoRefresh();
+        });
+        
+        // Cargar datos del servidor
+        async function loadData() {
+            try {
+                document.getElementById('lastUpdate').textContent = 'Actualizando...';
+                
+                const response = await fetch(API_URL + '?action=stats');
+                const data = await response.json();
+                
+                if (!data.success) {
+                    throw new Error(data.error || 'Error al obtener datos');
+                }
+                
+                // Actualizar estadísticas
+                updateStats(data.stats);
+                
+                // Actualizar tabla de sesiones
+                updateSessionsTable(data.sessions || []);
+                
+                // Actualizar tabla de conversaciones
+                updateConversationsTable(data.conversations || []);
+                
+                // Actualizar timestamp
+                const now = new Date();
+                document.getElementById('lastUpdate').textContent = 
+                    'Última actualización: ' + now.toLocaleTimeString();
+                
+                // Limpiar mensajes de error
+                document.getElementById('errorContainer').innerHTML = '';
+                
+            } catch (error) {
+                console.error('Error:', error);
+                showError('Error al cargar datos: ' + error.message);
+            }
+        }
+        
+        // Actualizar estadísticas
+        function updateStats(stats) {
+            document.getElementById('activeSessions').textContent = stats.sessions_active || 0;
+            document.getElementById('activeConversations').textContent = stats.conversations_active || 0;
+            document.getElementById('totalMessages').textContent = formatNumber(stats.messages_total || 0);
+            document.getElementById('cacheEntries').textContent = stats.cache_entries || 0;
+            document.getElementById('dbSize').textContent = stats.db_size_mb || '0.00';
+            document.getElementById('sessionsToday').textContent = stats.total_sessions_today || 0;
+        }
+        
+        // Actualizar tabla de sesiones
+        function updateSessionsTable(sessions) {
+            const container = document.getElementById('sessionsTableContainer');
+            
+            if (!sessions || sessions.length === 0) {
+                container.innerHTML = '<p style="color: #666;">No hay sesiones activas en este momento.</p>';
+                return;
+            }
+            
+            let html = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Session ID</th>
+                            <th>IP</th>
+                            <th>Creada</th>
+                            <th>Última Actividad</th>
+                            <th>Mensajes</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            sessions.forEach(session => {
+                html += `
+                    <tr>
+                        <td><code>${session.session_id.substring(0, 16)}...</code></td>
+                        <td>${session.user_ip}</td>
+                        <td>${formatDateTime(session.created_at)}</td>
+                        <td>${formatDateTime(session.last_activity)}</td>
+                        <td>${session.message_count || 0}</td>
+                        <td><span class="status-active">Activa</span></td>
+                    </tr>
+                `;
+            });
+            
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+        
+        // Actualizar tabla de conversaciones
+        function updateConversationsTable(conversations) {
+            const container = document.getElementById('conversationsTableContainer');
+            
+            if (!conversations || conversations.length === 0) {
+                container.innerHTML = '<p style="color: #666;">No hay conversaciones activas.</p>';
+                return;
+            }
+            
+            let html = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Conversation ID</th>
+                            <th>Profesión</th>
+                            <th>Sector</th>
+                            <th>Fase</th>
+                            <th>Mensajes</th>
+                            <th>Duración</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            conversations.forEach(conv => {
+                html += `
+                    <tr>
+                        <td><code>${conv.conversation_id.substring(0, 20)}...</code></td>
+                        <td>${conv.detected_profession || '-'}</td>
+                        <td>${conv.detected_sector || '-'}</td>
+                        <td>${conv.current_phase || '-'}</td>
+                        <td>${conv.message_count || 0}</td>
+                        <td>${conv.duration_minutes || 0} min</td>
+                    </tr>
+                `;
+            });
+            
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+        
+        // Mostrar error
+        function showError(message) {
+            const container = document.getElementById('errorContainer');
+            container.innerHTML = `
+                <div class="error-message">
+                    <strong>❌ Error:</strong> ${message}
+                    <br><small>Verifica que la base de datos esté configurada correctamente.</small>
+                </div>
+            `;
+        }
+        
+        // Iniciar actualización automática
+        function startAutoRefresh() {
+            autoRefreshInterval = setInterval(loadData, 10000); // Cada 10 segundos
+        }
+        
+        // Formatear números
+        function formatNumber(num) {
+            return new Intl.NumberFormat('es-ES').format(num);
+        }
+        
+        // Formatear fecha y hora
+        function formatDateTime(dateString) {
+            if (!dateString) return '-';
+            const date = new Date(dateString);
+            return date.toLocaleString('es-ES', {
+                day: '2-digit',
+                month: '2-digit',
+                year: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+{
+  "organization_analysis_template": {
+    "nombre": "[Nombre de la organización]",
+    "contexto": "[Descripción del sector, mercado, situación actual]",
+    "mision": "[Propósito fundamental de la organización]",
+    "vision": "[Aspiración futura de la organización]",
+    "valores": "[Principios que guían las decisiones y acciones]",
+    "objetivos_estrategicos": [
+      "[Objetivo estratégico 1]",
+      "[Objetivo estratégico 2]",
+      "[Objetivo estratégico 3]"
+    ],
+    "rubro": "[Sector industrial/servicios específico]",
+    "cantidad_trabajadores": "[Número aproximado de empleados]",
+    "problema_innovacion": {
+      "descripcion": "[Problema específico identificado]",
+      "impacto": "[Cómo afecta a la organización]",
+      "oportunidad": "[Potencial de mejora]",
+      "stakeholders_afectados": "[Quiénes se ven impactados]"
+    }
+  },
+  "personal_brand_canvas": {
+    "quien_soy": {
+      "nombre": "[Tu nombre profesional]",
+      "titulo_profesional": "[Tu posición o aspiración]",
+      "experiencia_clave": "[Experiencias más relevantes]",
+      "formacion": "[Educación y certificaciones]"
+    },
+    "que_ofrezco": {
+      "habilidades_tecnicas": ["[Habilidad 1]", "[Habilidad 2]", "[Habilidad 3]"],
+      "habilidades_blandas": ["[Competencia 1]", "[Competencia 2]", "[Competencia 3]"],
+      "conocimientos_especializados": ["[Área 1]", "[Área 2]"],
+      "herramientas": ["[Herramienta 1]", "[Herramienta 2]"]
+    },
+    "propuesta_valor": {
+      "diferenciador_unico": "[Qué te hace especial]",
+      "problemas_que_resuelvo": ["[Problema 1]", "[Problema 2]"],
+      "beneficios_que_aporto": ["[Beneficio 1]", "[Beneficio 2]"],
+      "audiencia_objetivo": "[A quién le sirvo mejor]"
+    },
+    "vision_profesional": {
+      "aspiracion_5_anos": "[Dónde te ves profesionalmente]",
+      "industrias_interes": ["[Sector 1]", "[Sector 2]"],
+      "tipos_organizacion": "[Startup, corporativa, ONG, etc.]",
+      "impacto_deseado": "[Cómo quieres contribuir al mundo]"
+    }
+  },
+  "pitch_structure_template": {
+    "duracion_total": "5-7 minutos",
+    "segmentos": {
+      "gancho_inicial": {
+        "tiempo": "30 segundos",
+        "contenido": "[Historia, estadística impactante, o pregunta provocadora]",
+        "objetivo": "Captar atención inmediata"
+      },
+      "presentacion_personal": {
+        "tiempo": "30 segundos",
+        "contenido": "[Quién eres y por qué importa tu perspectiva]",
+        "objetivo": "Establecer credibilidad"
+      },
+      "problema_identificado": {
+        "tiempo": "1-1.5 minutos",
+        "contenido": "[Descripción del problema, evidencias, impacto]",
+        "objetivo": "Crear necesidad y urgencia"
+      },
+      "solucion_propuesta": {
+        "tiempo": "2-2.5 minutos",
+        "contenido": "[Tu propuesta, cómo funciona, por qué es innovadora]",
+        "objetivo": "Presentar valor agregado"
+      },
+      "beneficios_impacto": {
+        "tiempo": "1 minuto",
+        "contenido": "[Resultados esperados, beneficiarios, métricas]",
+        "objetivo": "Demostrar ROI y valor"
+      },
+      "tu_propuesta_valor": {
+        "tiempo": "30-45 segundos",
+        "contenido": "[Por qué tú eres la persona ideal para liderar esto]",
+        "objetivo": "Conectar tu marca personal con la solución"
+      },
+      "call_to_action": {
+        "tiempo": "15-30 segundos",
+        "contenido": "[Siguiente paso específico que quieres que tomen]",
+        "objetivo": "Cerrar con acción concreta"
+      }
+    }
+  },
+  "research_interview_guide": {
+    "preparacion_entrevista": {
+      "perfil_entrevistado": "[Rol, experiencia, industria]",
+      "objetivos": ["[Objetivo 1]", "[Objetivo 2]", "[Objetivo 3]"],
+      "duracion_estimada": "20-30 minutos",
+      "modalidad": "[Presencial, virtual, telefónica]"
+    },
+    "preguntas_ejemplo": {
+      "apertura": [
+        "¿Podrías contarme sobre tu trayectoria profesional?",
+        "¿Cómo llegaste a tu posición actual?"
+      ],
+      "marca_personal": [
+        "¿Qué consideras más importante en una marca personal?",
+        "¿Qué habilidades son más valoradas en tu sector?",
+        "¿Cómo evalúas candidatos o profesionales?"
+      ],
+      "innovacion": [
+        "¿Qué desafíos principales ves en tu industria?",
+        "¿Dónde identificas oportunidades de mejora?",
+        "¿Qué innovaciones recientes han impactado tu sector?"
+      ],
+      "consejos": [
+        "¿Qué consejo darías a jóvenes profesionales?",
+        "¿Qué errores comunes observas en perfiles junior?",
+        "¿Cómo recomendarías desarrollar una carrera sólida?"
+      ],
+      "cierre": [
+        "¿Hay algo más que consideres importante compartir?",
+        "¿Podrías recomendarme otros profesionales para entrevistar?"
+      ]
+    }
+  },
+  "portfolio_sections": {
+    "estructura_recomendada": [
+      {
+        "seccion": "Header/Portada",
+        "contenido": "[Nombre, título profesional, foto profesional, información de contacto]",
+        "tips": "Primera impresión - debe ser impactante y profesional"
+      },
+      {
+        "seccion": "Sobre Mí",
+        "contenido": "[Biografía profesional concisa, valores, motivaciones]",
+        "tips": "Contar tu historia de forma auténtica y conectar emocionalmente"
+      },
+      {
+        "seccion": "Propuesta de Valor",
+        "contenido": "[Qué ofreces único, problemas que resuelves, beneficios]",
+        "tips": "Debe ser clara, específica y orientada al beneficio del empleador"
+      },
+      {
+        "seccion": "Habilidades",
+        "contenido": "[Competencias técnicas y blandas, niveles de dominio]",
+        "tips": "Usar evidencias y ejemplos, no solo listar habilidades"
+      },
+      {
+        "seccion": "Experiencia",
+        "contenido": "[Trabajos, prácticas, proyectos relevantes con resultados]",
+        "tips": "Enfocarse en logros y impacto, usar métricas cuando sea posible"
+      },
+      {
+        "seccion": "Proyectos Destacados",
+        "contenido": "[2-3 proyectos que demuestren tus capacidades]",
+        "tips": "Incluir el proceso, desafíos superados y resultados obtenidos"
+      },
+      {
+        "seccion": "Educación y Certificaciones",
+        "contenido": "[Formación académica, cursos, certificaciones relevantes]",
+        "tips": "Destacar learning continuo y especialización"
+      },
+      {
+        "seccion": "Testimonios",
+        "contenido": "[Recomendaciones de supervisores, clientes, compañeros]",
+        "tips": "Credibilidad externa que valide tu propuesta de valor"
+      },
+      {
+        "seccion": "Visión Profesional",
+        "contenido": "[Objetivos a futuro, dónde te ves, cómo quieres contribuir]",
+        "tips": "Mostrar ambición y alineación con objetivos organizacionales"
+      }
+    ]
+  },
+  "innovation_problem_examples": {
+    "retail": [
+      {
+        "problema": "Largas filas en cajas durante horas peak",
+        "solucion_potencial": "Sistema de reserva de turnos via app móvil",
+        "valor_agregado": "Mejor experiencia cliente, optimización de recursos"
+      },
+      {
+        "problema": "Alta rotación de inventario sin sistema predictivo",
+        "solucion_potencial": "IA para predicción de demanda basada en datos históricos",
+        "valor_agregado": "Reducción de pérdidas, mejor disponibilidad"
+      }
+    ],
+    "servicios": [
+      {
+        "problema": "Comunicación ineficiente entre departamentos",
+        "solucion_potencial": "Plataforma colaborativa integrada",
+        "valor_agregado": "Mayor productividad, reducción de errores"
+      },
+      {
+        "problema": "Proceso manual de seguimiento de proyectos",
+        "solucion_potencial": "Dashboard automatizado con KPIs en tiempo real",
+        "valor_agregado": "Toma de decisiones más rápida y precisa"
+      }
+    ],
+    "tecnologia": [
+      {
+        "problema": "Dificultad para retener talento junior",
+        "solucion_potencial": "Programa de mentoría y desarrollo estructurado",
+        "valor_agregado": "Menor rotación, mejor satisfacción laboral"
+      }
+    ],
+    "salud": [
+      {
+        "problema": "Tiempos de espera largos para citas médicas",
+        "solucion_potencial": "Sistema de triaje digital y teleconsultas",
+        "valor_agregado": "Mejor acceso, optimización de recursos médicos"
+      }
+    ]
+  },
+  "reflection_templates": {
+    "autoevaluacion_competencias": {
+      "preguntas_guia": [
+        "¿Cuáles son mis 3 fortalezas principales?",
+        "¿Qué habilidades necesito desarrollar más?",
+        "¿En qué situaciones me siento más seguro/a?",
+        "¿Qué feedback he recibido consistentemente?",
+        "¿Cómo otros describen mi estilo de trabajo?"
+      ]
+    },
+    "aprendizajes_proyecto": {
+      "preguntas_reflexion": [
+        "¿Qué aprendí sobre mí mismo durante este proyecto?",
+        "¿Qué habilidades desarrollé o fortalecí?",
+        "¿Cuáles fueron los momentos más desafiantes y cómo los superé?",
+        "¿Qué haría diferente si pudiera empezar de nuevo?",
+        "¿Cómo cambió mi perspectiva sobre innovación y marca personal?",
+        "¿Qué próximos pasos tomaré para continuar mi desarrollo?"
+      ]
+    }
+  },
+  "evaluation_rubrics": {
+    "portafolio_digital": {
+      "creatividad_originalidad": {
+        "excelente": "Diseño innovador, elementos únicos, alta creatividad visual",
+        "bueno": "Diseño atractivo con algunos elementos creativos",
+        "satisfactorio": "Diseño básico pero funcional",
+        "necesita_mejora": "Diseño poco atractivo o genérico"
+      },
+      "claridad_mensaje": {
+        "excelente": "Mensaje claro, coherente y fácil de entender",
+        "bueno": "Mensaje mayormente claro con estructura lógica",
+        "satisfactorio": "Mensaje comprensible pero puede mejorarse",
+        "necesita_mejora": "Mensaje confuso o desorganizado"
+      },
+      "propuesta_valor": {
+        "excelente": "Propuesta única, bien articulada y diferenciada",
+        "bueno": "Propuesta clara con elementos diferenciadores",
+        "satisfactorio": "Propuesta básica pero identificable",
+        "necesita_mejora": "Propuesta poco clara o genérica"
+      }
+    },
+    "pitch_presentacion": {
+      "estructura_contenido": {
+        "excelente": "Estructura lógica, transiciones suaves, contenido relevante",
+        "bueno": "Buena estructura con contenido apropiado",
+        "satisfactorio": "Estructura básica, contenido adecuado",
+        "necesita_mejora": "Estructura confusa o contenido irrelevante"
+      },
+      "comunicacion_presencia": {
+        "excelente": "Comunicación segura, presencia escénica, conecta con audiencia",
+        "bueno": "Buena comunicación y presencia",
+        "satisfactorio": "Comunicación adecuada",
+        "necesita_mejora": "Comunicación insegura o poco clara"
+      },
+      "manejo_tiempo": {
+        "excelente": "Perfecto uso del tiempo asignado (5-7 min)",
+        "bueno": "Buen manejo del tiempo con ligeras variaciones",
+        "satisfactorio": "Tiempo apropiado",
+        "necesita_mejora": "Excede significativamente el tiempo o muy corto"
+      }
+    }
+  }
+}
